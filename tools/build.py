@@ -1186,9 +1186,9 @@ def hero(imgname, alt, eyebrow, h1, lead, cta='', crumbs=None, short=False, cred
     return f'''<section class="hero{" short" if short else ""}">{img(imgname, alt, eager=True)}<div class="wrap">{cr}<span class="eyebrow">{e(eyebrow)}</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta}</div></section>'''
 
 def trip_card(t, h='h3'):
-    tags = ''.join(f'<li>{e(x)}</li>' for x in t['tags'])
-    return f'''<a class="trip" href="{t["id"]}.html" data-c="{" ".join(t["countries"]) + (" multi" if len(t["countries"]) > 1 else "")}" data-s="{t["style"].lower()}" data-d="{dur_band(t["days"])}"><figure>{img(t["img"], t["img_alt"])}<span>{t["days"]} days · {t["style"]}</span></figure>
-<div class="body"><small class="ctry">{e(cname(t))}</small><{h}>{e(t["title"])}</{h}><p class="route">{" → ".join(e(x) for x in t["route"])}. {e(t["summary"].split(":")[0].split(".")[0])}.</p><ul class="tags">{tags}</ul><div class="foot"><div><small>From</small><b>${t["price"]:,}</b> <small>per person</small></div><em>View details</em></div></div></a>'''
+    nights = t["days"] - 1
+    return f'''<a class="trip" href="{t["id"]}.html" data-c="{" ".join(t["countries"]) + (" multi" if len(t["countries"]) > 1 else "")}" data-s="{t["style"].lower()}" data-d="{dur_band(t["days"])}"><figure>{img(t["img"], t["img_alt"])}<span>{t["style"]}</span></figure>
+<div class="body"><small class="ctry">{e(cname(t))} · {nights} nights</small><{h}>{e(t["title"])}</{h}><p class="route">{" → ".join(e(x) for x in t["route"])}</p><div class="foot"><div><small>From</small> <b>${t["price"]:,}</b> <small>pp</small></div><em>View trip <span aria-hidden="true">→</span></em></div></div></a>'''
 
 def months_rows(keys, link=True):
     head = '<div class="mrow mhead"><b></b>' + ''.join(f'<i>{m[0] if False else m}</i>' for m in MONTHS) + '</div>'
@@ -1209,7 +1209,7 @@ def cta_band(h2='Tell us how you want to travel', lead='Share your dates, group 
 
 # ---------------------------------------------------------------- pages
 def home():
-    dest = ''.join(f'''<a class="dest" href="{k}.html">{img(c["card"], c["alt_card"], sizes="25vw")}<div><small>{e(c["tagline"])}</small><h3>{c["name"]}</h3><p>{e(c["facts"][0][1])} is best</p></div></a>''' for k, c in COUNTRIES.items())
+    dest = ''.join(f'''<a class="dest" href="{k}.html"><figure>{img(c["card"], c["alt_card"], sizes="25vw")}</figure><div><h3>{c["name"]}</h3><p>{e(c["tagline"])}.</p><p class="when">Best: {e(c["facts"][0][1])}</p><span class="more">Explore {c["name"]} <span aria-hidden="true">→</span></span></div></a>''' for k, c in COUNTRIES.items())
     trips = ''.join(trip_card(t) for t in [TRIP[x] for x in ['classic-kenya-safari', 'serengeti-migration-safari', 'uganda-gorillas-chimpanzees-safari']])
     exp = ''.join(f'<a href="experiences.html"><figure>{img(i, alt)}</figure><h3>{e(n)}</h3><p>{e(d)}</p></a>' for n, i, alt, d in EXPERIENCES)
     import json as _j
@@ -1247,9 +1247,9 @@ def home():
 <div class="trip-grid three">{trips}</div>
 <p class="center mt"><a class="btn dark" href="itineraries.html">View all {len(TRIPS)} itineraries</a></p></div></section>
 
-<section class="band earth" aria-labelledby="exp-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Experiences</span><h2 id="exp-h">More than a <em>game drive</em></h2></div><div class="scroll-btns" data-scroller="exp-track"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div></div>
-<div class="exp" id="exp-track" aria-label="Safari experiences">{exp}</div></div></section>
+<section class="band earth" aria-labelledby="styles-h"><div class="wrap">
+<div class="head"><div><span class="eyebrow">Safari styles</span><h2 id="styles-h">What kind of <em>safari?</em></h2></div><p class="lead">The migration, gorillas, a first Big Five trip, a family holiday or a honeymoon by the sea. <a class="link" href="safari-styles.html">See all safari styles</a></p></div>
+{style_tiles()}</div></section>
 
 <section class="band now" aria-labelledby="now-h" data-live='{e(_j.dumps(live_data))}'><div class="wrap now-grid">
 <figure class="rv">{img(li, 'Safari scene in ' + ls, cls='now-img')}</figure>
@@ -1258,10 +1258,18 @@ def home():
 <p class="lead" data-live-why>{e(lw)}</p>
 <p class="now-links"><a class="btn dark" data-live-link href="{lk}.html">Read the park guide</a><a class="link" href="when-to-go.html#months">Where to go every month</a></p></div></div></section>
 
-<section class="band sand" aria-labelledby="note-h"><div class="wrap note-from rv">
-<span class="eyebrow" style="justify-content:center">A note from our team</span><h2 id="note-h" class="sr" style="position:absolute;left:-9999px">A note from our team</h2>
-<p>We plan every trip ourselves, and we answer our own WhatsApp. The people who help you choose the camps are the same people who look after you on the road.</p>
-<div class="sign">Karibu, and see you on safari<small>The African Nature Trek Safaris team</small></div></div></section>'''
+<section class="band plan" aria-labelledby="plan-h"><div class="wrap plan-grid">
+<div class="plan-intro rv"><span class="eyebrow">Safari planning</span><h2 id="plan-h">Questions people <em>ask us first</em></h2>
+<p class="lead">Straight answers from the team that plans and runs your trip. Open one, or <a class="link" href="inspiration.html">browse all our safari ideas</a>.</p>
+<figure>{img('safari-camp', 'Safari tents among acacia trees in a Kenyan conservancy')}</figure></div>
+<div class="plan-list rv">
+<details open><summary>Is this my first safari? Start here</summary><p>Most first safaris are seven to ten days in one or two countries, with two or three nights in each park so you are not packing every morning. Kenya alone, or Kenya with the Serengeti, is the easiest start.</p><a class="link" href="safari-guide.html">Read the first-safari guide</a></details>
+<details><summary>When is the best time to go?</summary><p>June to October is dry and the easiest for game viewing across all four countries. January and February are a second dry window, and the Serengeti calving season. April and May bring the long rains and the lowest prices.</p><a class="link" href="when-to-go.html">See where to go each month</a></details>
+<details><summary>When can I see the Great Migration?</summary><p>The river crossings usually run from July to October, in the northern Serengeti and the Maasai Mara. Calving happens in the southern Serengeti from January to March.</p><a class="link" href="serengeti-migration-safari.html">View the migration safari</a></details>
+<details><summary>What does a safari cost?</summary><p>Park fees, the camp and the vehicle make up most of the price. A private mid-range safari usually runs at about $300 to $450 per person a day, and gorilla permits are extra.</p><a class="link" href="safari-cost.html">See the full cost breakdown</a></details>
+<details><summary>Can we bring children?</summary><p>Yes. We choose camps that welcome families, keep drives shorter and add a pool or a beach day. Gorilla trekking has a minimum age of 15.</p><a class="link" href="family-kenya-safari.html">View the family safari</a></details>
+<details><summary>Planning a honeymoon?</summary><p>Fewer driving days, smaller camps and a few nights on the Indian Ocean coast. We can fly you between parks where the road would take most of a day.</p><a class="link" href="kenya-honeymoon-safari.html">View the honeymoon safari</a></details>
+</div></div></section>'''
     page('index.html', 'Kenya Safari Tours & East Africa Safaris | African Nature Trek Safaris',
          'Private, tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda from a Kenyan safari team: the Maasai Mara, the Serengeti migration, Amboseli and gorilla trekking.',
          body, cur='index.html', preload='hero-mara-crossing',
@@ -1516,8 +1524,8 @@ def footer():
 <p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team.</p>
 {f'<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p>' if NEWS else ''}</div>
 <div><h2>Destinations</h2><ul>{dest}{pk}<li><a href="park-guides.html">All park guides</a></li></ul></div>
-<div><h2>Itineraries</h2><ul>{tr}<li><a href="itineraries.html">All itineraries</a></li><li><a href="experiences.html">Experiences</a></li></ul></div>
-<div><h2>Guides</h2><ul>{gd}</ul></div>
+<div><h2>Itineraries</h2><ul>{tr}<li><a href="itineraries.html">All itineraries</a></li><li><a href="safari-styles.html">Safari styles</a></li></ul></div>
+<div><h2>Inspiration</h2><ul><li><a href="inspiration.html">All inspiration</a></li><li><a href="experiences.html">Experiences</a></li>{gd}</ul></div>
 <div><h2>Contact</h2><ul><li>{BASE}{', Kenya' if BASE != 'Kenya' else ''}</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li><li><a href="contact.html">Enquiry form</a></li></ul>{f'<h2 class="mt">Follow</h2><ul>{soc}</ul>' if soc else ''}</div>
 </div><div class="wrap base"><span>© 2026 African Nature Trek Safaris | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
 <a class="wa" href="{WA}" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-ico">{WA_SVG}</span><span class="wa-txt">Chat with us</span></a>
@@ -1767,6 +1775,115 @@ def guide_page():
 LIVE = [(m, PG[top]['short'], top, why) for m, w, top, why, also in MONTH_GUIDE]
 
 # ---------------------------------------------------------------- run
+# ---------------------------------------------------------------- v15: safari styles, inspiration, new nav
+SSTYLES = [
+ ('migration', 'Great Migration safaris', 'wildebeest-herd', 'Wildebeest herds on the Serengeti plains',
+  'Follow two million wildebeest and zebra around the Serengeti and the Maasai Mara.',
+  'The herds move in a loop all year. From July to October they cross the Mara River between the northern Serengeti and the Maasai Mara, and from January to March they calve on the short-grass plains of the southern Serengeti. We place your camp where the herds are likely to be that month, and drive you across the Isebania border when the trip covers both countries.',
+  'Jul to Oct for river crossings; Jan to Mar for calving', '7 to 13 days',
+  ['serengeti-migration-safari', 'east-africa-grand-safari', 'classic-kenya-safari']),
+ ('gorilla', 'Gorilla and primate trekking', 'gorilla-trekking', 'Mountain gorilla among forest leaves',
+  'An hour with a mountain gorilla family, and chimpanzees in the Kibale forest.',
+  'Rangers lead groups of up to eight through Bwindi in Uganda or Volcanoes in Rwanda. Treks take from one to six hours, and the hour with the family is unforgettable. Uganda adds chimpanzee tracking in Kibale and tree-climbing lions in Queen Elizabeth. Permits are limited, so book three to six months ahead.',
+  'Jun to Sep and Dec to Feb, the drier months', '4 to 11 days',
+  ['rwanda-gorilla-express', 'uganda-gorillas-chimpanzees-safari', 'ultimate-primate-safari']),
+ ('classic', 'Classic Big Five safaris', 'lions-resting', 'Lions resting in the grass of the Maasai Mara',
+  'Lion, leopard, elephant, buffalo and rhino, on a first safari that covers the best parks.',
+  'The classic route links three or four very different parks: Amboseli for elephants under Kilimanjaro, Lake Nakuru for rhino, and the Maasai Mara or the Serengeti for big cats. Two or three nights in each park keeps the pace easy, with game drives at dawn and late afternoon.',
+  'Jun to Oct, and Jan to Feb', '7 to 10 days',
+  ['classic-kenya-safari', 'east-africa-grand-safari', 'serengeti-migration-safari']),
+ ('beach', 'Bush and beach', 'zanzibar-stone-town', 'Narrow street in Stone Town, Zanzibar',
+  'Finish the dust and early starts with white sand on the Indian Ocean.',
+  'Pair a safari with Diani on the Kenyan coast or the island of Zanzibar. Tsavo sits on the road to the coast, and Zanzibar is a short flight from Arusha. The beach days give the trip a slower ending, with time for snorkelling, dhow sailing or Stone Town.',
+  'Jun to Oct, and Dec to Mar', '9 to 12 days',
+  ['bush-and-beach-kenya-safari', 'tanzania-safari-and-zanzibar', 'kenya-honeymoon-safari']),
+ ('family', 'Family safaris', 'elephant-calf', 'Elephant and calf in Samburu, Kenya',
+  'Shorter drives, family rooms, a pool after the morning drive and guides who love children.',
+  'We choose camps that welcome children, with family tents and flexible meal times. Drives are shorter, and there is always something to do back at camp, from tracking footprints to meeting a Maasai warrior. Kenya works best for younger children, with good roads and short distances.',
+  'School holidays: Jul to Aug, and Dec to Jan', '7 to 10 days',
+  ['family-kenya-safari', 'bush-and-beach-kenya-safari', 'classic-kenya-safari']),
+ ('honeymoon', 'Honeymoon safaris', 'balloon-safari', 'Hot-air balloon over the plains at dawn',
+  'Small camps, private dinners, a balloon at dawn and a few nights by the sea.',
+  'A honeymoon safari moves more slowly. We choose intimate camps with views, add a hot-air balloon flight and a bush dinner, and fly between parks where the road would take most of a day. Most couples finish with three or four nights on the coast.',
+  'Jun to Oct, and Dec to Mar', '9 to 12 days',
+  ['kenya-honeymoon-safari', 'tanzania-safari-and-zanzibar', 'bush-and-beach-kenya-safari']),
+]
+SSTYLE = {s[0]: s for s in SSTYLES}
+
+INSPIRE = [
+ ('experiences.html', 'game-drive', 'Open safari vehicle parked under trees', 'Experiences', 'Safari experiences beyond the game drive', 'Balloons at dawn, boat safaris, walking with Maasai guides and gorilla treks.'),
+ ('when-to-go.html', 'serengeti-migration', 'Wildebeest herds grazing in the Serengeti', 'When to go', 'Where to go, month by month', 'The best parks for every month, and when the migration is where.'),
+ ('safari-guide.html', 'kenya-red-road', 'Red dirt road across the Kenyan savanna', 'First safari', 'Your first safari, explained', 'How long to go, what to pack, visas, tipping and staying safe.'),
+ ('safari-styles.html#gorilla', 'volcanoes-gorilla', 'Mountain gorilla in Volcanoes National Park', 'Gorillas', 'Gorilla trekking in Rwanda and Uganda', 'Permits, fitness, what the trek is like and where to stay.'),
+ ('park-guides.html', 'ngorongoro-crater', 'The floor of the Ngorongoro Crater', 'Park guides', '18 parks and reserves', 'What to see in each park, the best months and where to stay.'),
+ ('safari-cost.html', 'safari-camp', 'Safari tents among acacia trees', 'Costs', 'What a safari really costs', '2026 park fees, permits, budget levels and how to save.'),
+ ('safari-styles.html#migration', 'hero-mara-crossing', 'Wildebeest crossing the Mara River', 'The Great Migration', 'Following the herds', 'River crossings, calving season and where to be each month.'),
+ ('safari-styles.html#beach', 'zanzibar-stone-town', 'Narrow street in Stone Town, Zanzibar', 'Bush and beach', 'Safari, then the sea', 'Diani and Zanzibar, and how to fit the coast into your trip.'),
+]
+
+NAV = [('Destinations', None), ('When to go', 'when-to-go.html'), ('Safari styles', 'S'), ('Trips', 'itineraries.html'), ('Inspiration', 'I'), ('About', 'about.html')]
+
+def header(cur):
+    dd = ''.join(f'<li><a href="{k}.html"{" aria-current=page" if cur == k else ""}>{c["name"]} <small>{e(c["tagline"].split(",")[0])}</small></a></li>' for k, c in COUNTRIES.items())
+    dd += '<li><a href="park-guides.html">All park guides <small>Mara, Serengeti, Bwindi and more</small></a></li>'
+    sd = ''.join(f'<li><a href="safari-styles.html#{k}">{e(n)}</a></li>' for k, n, *_ in SSTYLES) + '<li><a href="safari-styles.html">All safari styles</a></li>'
+    idd = '<li><a href="inspiration.html">All inspiration <small>Ideas, guides and experiences</small></a></li>' + ''.join(f'<li><a href="{h}">{e(lab)} <small>{e(t)}</small></a></li>' for h, _i, _a, lab, t, _d in INSPIRE if '#' not in h)
+    links = ''
+    for label, href in NAV:
+        if href is None:
+            links += f'<div class="dd"><button type="button" aria-expanded="false">Destinations</button><ul>{dd}</ul></div>'
+        elif href == 'S':
+            links += f'<div class="dd"><button type="button" aria-expanded="false">Safari styles</button><ul>{sd}</ul></div>'
+        elif href == 'I':
+            links += f'<div class="dd"><button type="button" aria-expanded="false">Inspiration</button><ul>{idd}</ul></div>'
+        else:
+            links += f'<a href="{href}"{" aria-current=page" if cur == href else ""}>{label}</a>'
+    return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
+<div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s"><a href="contact.html">Contact us</a> · 24/7 support on safari</span></div></div>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+<nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Make an enquiry</a>
+<div class="nav-extra"><span>Talk to a safari planner</span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="{WA}" rel="noopener">Chat on WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="contact.html">Contact page</a></div></nav>
+</div></header>'''
+
+def style_tiles(cls='style-tiles'):
+    return f'<div class="{cls}">' + ''.join(f'<a href="safari-styles.html#{k}"><figure>{img(i, alt)}</figure><span><b>{e(n)}</b><small>{e(short)}</small></span></a>' for k, n, i, alt, short, *_ in SSTYLES) + '</div>'
+
+def styles_page():
+    body = hero('walking-safari', 'Guests on a walking safari with a ranger', 'Safari styles', 'Find your <em>kind of safari</em>',
+                'The migration, gorillas, a first Big Five safari, a family trip, a honeymoon or bush and beach. Choose a style, then we shape the route around you.',
+                crumbs=[('Home', 'index.html'), ('Safari styles', None)], short=True)
+    body += f'''<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Six ways to travel</span><h2>Choose a <em>style</em></h2></div><p class="lead">Each style below has its own best months, length and sample itineraries. Most trips mix two, such as gorillas with a classic safari, or the migration with a beach.</p></div>
+{style_tiles()}</div></section>'''
+    for n_, (k, n, i, alt, short, long_, best, length, trips) in enumerate(SSTYLES):
+        cards = ''.join(trip_card(TRIP[x]) for x in trips)
+        body += f'''<section class="band style-sec{' sand' if n_ % 2 else ''}" id="{k}" aria-labelledby="st-{k}"><div class="wrap">
+<div class="style-split{' flip' if n_ % 2 else ''}"><figure class="rv">{img(i, alt)}</figure><div class="rv"><span class="eyebrow">Safari style</span><h2 id="st-{k}">{e(n)}</h2><p class="lead">{e(short)}</p><p>{e(long_)}</p>
+<dl class="style-facts"><div><dt>Best time</dt><dd>{e(best)}</dd></div><div><dt>Typical length</dt><dd>{e(length)}</dd></div></dl></div></div>
+<h3 class="style-trips-h">Itineraries for this style</h3><div class="trip-grid three">{cards}</div></div></section>'''
+    body += cta_band(h2='Not sure which style fits?', lead='Tell us who is travelling, when, and what you most want to see. We will suggest a style and a route, with a clear price.')
+    page('safari-styles.html', 'Safari Styles: Migration, Gorilla, Family, Honeymoon & Beach Safaris | African Nature Trek Safaris',
+         'Choose your kind of East Africa safari: Great Migration, gorilla and primate trekking, classic Big Five, family, honeymoon, and bush and beach, with sample itineraries.',
+         body, cur='safari-styles.html', preload='walking-safari', graph=[crumbs_ld([('Home', ''), ('Safari styles', 'safari-styles.html')])])
+
+def inspire_tiles(items, cls='insp-grid'):
+    return f'<div class="{cls}">' + ''.join(f'<a href="{h}"><figure>{img(i, alt)}</figure><small class="ctry">{e(lab)}</small><h3>{e(t)}</h3><p>{e(d)}</p></a>' for h, i, alt, lab, t, d in items) + '</div>'
+
+def inspiration_page():
+    body = hero('balloon-safari', 'Hot-air balloon over the plains at dawn', 'Inspiration', 'Ideas for your <em>safari</em>',
+                'Where to go and when, what it costs, what to pack and the experiences worth adding. Written by the people who plan and run the trips.',
+                crumbs=[('Home', 'index.html'), ('Inspiration', None)], short=True)
+    m0 = int(TODAY[5:7]) - 1
+    lm, ls, lk, lw = LIVE[m0]
+    body += f'''<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Get inspired</span><h2>Read, then <em>plan</em></h2></div><p class="lead">Start with the month you can travel, or with the one thing you most want to see.</p></div>
+{inspire_tiles(INSPIRE)}</div></section>
+<section class="band sand"><div class="wrap now-grid"><figure class="rv">{img(PG[lk]['img'], 'Safari scene in ' + ls)}</figure><div class="rv"><span class="eyebrow">Right now · {lm}</span><h2>This month, go to <em>{e(ls)}</em></h2><p class="lead">{e(lw)}</p><p class="now-links"><a class="btn dark" href="{lk}.html">Read the park guide</a><a class="link" href="when-to-go.html#months">Where to go every month</a></p></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Safari styles</span><h2>Find your <em>kind of safari</em></h2></div><p class="lead"><a class="link" href="safari-styles.html">Compare all six styles</a></p></div>{style_tiles()}</div></section>'''
+    page('inspiration.html', 'Safari Inspiration: Ideas, Guides & Experiences in East Africa | African Nature Trek Safaris',
+         'Safari ideas and guides for Kenya, Tanzania, Rwanda and Uganda: when to go, costs, first-safari advice, gorilla trekking, the Great Migration and bush and beach trips.',
+         body, cur='inspiration.html', preload='balloon-safari', graph=[crumbs_ld([('Home', ''), ('Inspiration', 'inspiration.html')])])
+
 home()
 for k in COUNTRIES: destination(k)
 itineraries()
@@ -1774,7 +1891,7 @@ experiences()
 for t in TRIPS: trip(t)
 when(); about(); contact(); credits(); not_found()
 for k in PG: park_page(k)
-park_index(); cost_page(); guide_page()
+park_index(); cost_page(); guide_page(); styles_page(); inspiration_page()
 
 pri = {'index.html': '1.0', 'itineraries.html': '0.9', 'kenya.html': '0.9', 'park-guides.html': '0.8', 'when-to-go.html': '0.8'}
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
