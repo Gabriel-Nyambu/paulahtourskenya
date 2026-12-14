@@ -1884,6 +1884,91 @@ def inspiration_page():
          'Safari ideas and guides for Kenya, Tanzania, Rwanda and Uganda: when to go, costs, first-safari advice, gorilla trekking, the Great Migration and bush and beach trips.',
          body, cur='inspiration.html', preload='balloon-safari', graph=[crumbs_ld([('Home', ''), ('Inspiration', 'inspiration.html')])])
 
+def home():
+    dest = ''.join(f'''<a class="dest" href="{k}.html"><figure>{img(c["card"], c["alt_card"], sizes="25vw")}</figure><div><h3>{c["name"]}</h3><p>{e(c["tagline"])}.</p><p class="when">Best: {e(c["facts"][0][1])}</p><span class="more">Explore {c["name"]} <span aria-hidden="true">→</span></span></div></a>''' for k, c in COUNTRIES.items())
+    trips = ''.join(trip_card(TRIP[x]) for x in ['classic-kenya-safari', 'serengeti-migration-safari', 'uganda-gorillas-chimpanzees-safari', 'bush-and-beach-kenya-safari'])
+    import json as _j
+    m0 = int(TODAY[5:7]) - 1
+    live_data = [[m, w, k, why, PG[k]['img']] for m, w, k, why in LIVE]
+    lm, ls, lk, lw, li = live_data[m0]
+    months = ''.join(f'<a href="{k}.html"{" class=on" if i == m0 else ""}><b>{m[:3]}</b><span>{e(w)}</span></a>' for i, (m, w, k, why, _im) in enumerate(live_data))
+    diff = [
+        ('Honest advice', 'We tell you when a park is too crowded, a camp is not worth the price or a route has too much driving. You get our real opinion, not a sales pitch.'),
+        ('Support on the ground', 'We are based in Kenya and reachable 24 hours a day while you travel. If a flight is late or a road is closed, we sort it out on the spot.'),
+        ('Private by default', 'Every trip has its own vehicle and its own driver-guide. You set the pace, stay longer with a sighting and stop whenever you like.'),
+        ('A named camp every night', 'Before you book, you see exactly where you sleep each night, chosen to fit your budget. No "or similar" surprises.'),
+        ('Our people', 'The planners who help you choose the camps are the same people who look after you on the road, and they have driven every route we sell.'),
+    ]
+    diffh = ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in diff)
+    strip = [('inspiration.html', 'balloon-safari', 'Hot-air balloon over the plains at dawn', 'Safari inspiration'),
+             ('safari-guide.html', 'kenya-red-road', 'Red dirt road across the Kenyan savanna', 'Your first safari'),
+             ('safari-styles.html#gorilla', 'volcanoes-gorilla', 'Mountain gorilla in Volcanoes National Park', 'Gorilla trekking'),
+             ('safari-styles.html#migration', 'serengeti-migration', 'Wildebeest herds grazing in the Serengeti', 'The Great Migration')]
+    striph = ''.join(f'<a href="{h}"><figure>{img(i, alt)}</figure><span>{e(t)} <i aria-hidden="true">→</i></span></a>' for h, i, alt, t in strip)
+    body = f'''
+<section class="hero yz">{img('hero-mara-crossing', 'Wildebeest crossing the Mara River during the Great Migration', eager=True)}<div class="wrap">
+<span class="eyebrow">Kenya · Tanzania · Rwanda · Uganda</span>
+<h1>Private, tailor-made safaris in <em>East Africa</em></h1>
+<p class="lead">Planned in Kenya by people who drive these roads every week.</p>
+<div class="cta"><a class="btn clay" href="#destinations">Destinations</a><a class="btn ghost" href="itineraries.html">Trips</a></div></div></section>
+
+<section class="band intro-yz" aria-labelledby="intro-h"><div class="wrap narrow rv">
+<h2 id="intro-h">A safari that fits <em>you</em></h2>
+<p class="lead">African Nature Trek Safaris is a Kenyan team that plans private safaris in Kenya, Tanzania, Rwanda and Uganda. We start with how you like to travel, then build the route, the camps and the pace around it.</p>
+<details class="readmore"><summary><span class="o">Read more</span><span class="c">Read less</span></summary>
+<p>Some people want the Great Migration at its peak. Others want an hour with a gorilla family, a first safari with the children or a honeymoon that ends on the Indian Ocean. Every itinerary on this site is a starting point, and we change the parks, the camps and the number of nights until it is right.</p>
+<p>Because we are based here, we know which camps are worth the money, which roads are slow after the rains and where the herds were last week. That knowledge goes into every quote, along with a clear price and no hidden extras.</p></details>
+<div class="cta center"><a class="btn dark" href="contact.html">Talk to a safari planner</a><a class="btn line" href="inspiration.html">Get inspired</a></div></div></section>
+
+<div class="wrap"><ul class="trust-row" aria-label="Why travel with us"><li>Kenyan team</li><li>Private vehicle and guide</li><li>A named camp every night</li><li>24/7 support on safari</li></ul></div>
+
+<section class="band" id="destinations" aria-labelledby="dest-h"><div class="wrap">
+<div class="head-yz"><h2 id="dest-h">Popular destinations</h2><a class="link" href="park-guides.html">View all {len(PG)} park guides</a></div>
+<div class="dest-grid">{dest}</div></div></section>
+
+<section class="band sand" aria-labelledby="diff-h"><div class="wrap">
+<div class="head-yz"><h2 id="diff-h">The African Nature Trek <em>difference</em></h2><span class="links"><a class="link" href="about.html">About us</a><a class="link" href="contact.html">Make an enquiry</a></span></div>
+<div class="diff-grid">{diffh}</div></div></section>
+
+<section class="band" aria-label="Safari ideas"><div class="wrap"><div class="strip">{striph}</div></div></section>
+<section class="quote-yz">{img('wildebeest-herd', 'Wildebeest herd on the open plains')}<div class="wrap"><blockquote><p>Stay longer in fewer places. Three nights in one camp will show you more than a different lodge every night.</p><cite>The African Nature Trek Safaris team</cite></blockquote></div></section>
+
+<section class="band" aria-labelledby="trips-h"><div class="wrap">
+<div class="head-yz"><h2 id="trips-h">Popular trips</h2><a class="link" href="itineraries.html">View all {len(TRIPS)} trips</a></div>
+<div class="trip-grid four">{trips}</div></div></section>
+
+<section class="band earth" aria-labelledby="styles-h"><div class="wrap">
+<div class="head-yz"><h2 id="styles-h">Safari styles</h2><a class="link" href="safari-styles.html">See all safari styles</a></div>
+{style_tiles()}</div></section>
+
+<section class="band now" aria-labelledby="now-h" data-live='{e(_j.dumps(live_data))}'><div class="wrap">
+<div class="head-yz"><h2 id="now-h-2">Where to go, month by month</h2><a class="link" href="when-to-go.html#months">Full month-by-month guide</a></div>
+<div class="months-yz">{months}</div>
+<div class="now-grid"><figure class="rv">{img(li, 'Safari scene in ' + ls, cls='now-img')}</figure>
+<div class="rv"><span class="eyebrow">Right now · <span data-live-month>{lm}</span></span>
+<h3 class="h2" id="now-h">This month, go to <em data-live-where>{e(ls)}</em></h3>
+<p class="lead" data-live-why>{e(lw)}</p>
+<p class="now-links"><a class="btn dark" data-live-link href="{lk}.html">Read the park guide</a></p></div></div></div></section>
+
+<section class="band sand plan" aria-labelledby="plan-h"><div class="wrap plan-grid">
+<div class="plan-intro rv"><h2 id="plan-h">Safari planning</h2>
+<p class="lead">Straight answers from the team that plans and runs your trip. Open one, or <a class="link" href="inspiration.html">browse all our safari ideas</a>.</p>
+<figure>{img('safari-camp', 'Safari tents among acacia trees in a Kenyan conservancy')}</figure></div>
+<div class="plan-list rv">
+<details open><summary>First-time safari</summary><p>Most first safaris are seven to ten days in one or two countries, with two or three nights in each park so you are not packing every morning. Kenya alone, or Kenya with the Serengeti, is the easiest start.</p><a class="link" href="safari-guide.html">Your first safari</a></details>
+<details><summary>Best time to visit</summary><p>June to October is dry and the easiest for game viewing across all four countries. January and February are a second dry window, and the Serengeti calving season. April and May bring the long rains and the lowest prices.</p><a class="link" href="when-to-go.html">When to go</a></details>
+<details><summary>Family safaris</summary><p>We choose camps that welcome families, keep drives shorter and add a pool or a beach day. Gorilla trekking has a minimum age of 15.</p><a class="link" href="safari-styles.html#family">Family safaris</a></details>
+<details><summary>Honeymoons</summary><p>Fewer driving days, smaller camps and a few nights on the Indian Ocean coast. We can fly you between parks where the road would take most of a day.</p><a class="link" href="safari-styles.html#honeymoon">Honeymoon safaris</a></details>
+<details><summary>The Great Migration</summary><p>The river crossings usually run from July to October, in the northern Serengeti and the Maasai Mara. Calving happens in the southern Serengeti from January to March.</p><a class="link" href="safari-styles.html#migration">Migration safaris</a></details>
+<details><summary>What a safari costs</summary><p>Park fees, the camp and the vehicle make up most of the price. A private mid-range safari usually runs at about $300 to $450 per person a day, and gorilla permits are extra.</p><a class="link" href="safari-cost.html">Safari costs</a></details>
+<details><summary>Why African Nature Trek</summary><p>A Kenyan team, a private vehicle and guide on every trip, a named camp for every night and support around the clock while you travel.</p><a class="link" href="about.html">About us</a></details>
+</div></div></section>'''
+    page('index.html', 'Kenya Safari Tours & East Africa Safaris | African Nature Trek Safaris',
+         'Private, tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda from a Kenyan safari team: the Maasai Mara, the Serengeti migration, Amboseli and gorilla trekking.',
+         body, cur='index.html', preload='hero-mara-crossing',
+         graph=[{'@type': 'ItemList', 'name': 'Safari itineraries', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + t['id'] + '.html', 'name': t['title']} for i, t in enumerate(TRIPS)]}])
+
+
 home()
 for k in COUNTRIES: destination(k)
 itineraries()
