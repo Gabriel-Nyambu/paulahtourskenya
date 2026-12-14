@@ -1115,3 +1115,29 @@ h3.h2{font-size:clamp(1.8rem,1.4rem + 1.6vw,2.8rem)}
 @media (max-width:560px){.diff-grid,.trip-grid.four{grid-template-columns:minmax(0,1fr)}.months-yz{grid-template-columns:repeat(3,minmax(0,1fr))}.months-yz span{font-size:.74rem}.trust-row{gap:.5rem 1.4rem}.trust-row li{font-size:.7rem}}
 h3.h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45em;line-height:.7;color:var(--clay)}
 .quote-yz blockquote{max-width:880px}
+/* v17 Yellow Zebra-style type and components, our own colours kept */
+:root{--serif:'Jost','Futura','Century Gothic',system-ui,sans-serif;--label:'Jost','Futura',system-ui,sans-serif;--r:6px}
+h1,h2,h3,h4,.logo b,.dest h3,.trip h2,.trip h3,.trip .foot b,.facts b,.style-tiles b,.strip span,.quote-yz p,.plan-list summary,.diff-grid h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+h1{font-weight:600;line-height:1.08}
+h2{line-height:1.15}
+h1 em,h2 em,h3 em,.hero h1 em,h3.h2 em,.logo i{font-family:inherit;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit}
+.hero h1 em{color:#d9d49e}
+h1 em,h2 em,h3.h2 em{color:var(--clay)}
+.band.earth h2 em,.cta-band h2 em,.talk h2 em,.form-panel h2 em,.closing h2 em{color:#d9d49e}
+.logo b{font-weight:600;letter-spacing:.01em}
+.logo i{color:var(--clay);font-weight:400}
+.site-foot .logo i,.menu-open .logo i{color:#d9d49e}
+.eyebrow,.ctry,.trip figure span,.trip .foot em,.dest .more,.readmore summary,.trust-row li,.months-yz b,.style-facts dt,.quote-yz cite,.subnav a{font-family:var(--label);font-weight:500}
+.btn{border-radius:4px!important;font-family:var(--label);font-weight:600;letter-spacing:.08em}
+.trip figure,.dest figure,.style-tiles a,.strip a,.insp-grid figure,.style-split figure,.plan-intro figure,.now-grid figure,.pcard figure,.parks article figure,.exp figure,.split figure,.mpanel figure,.finder form,.form-panel,.price-card,.months-yz a{border-radius:6px}
+.now-grid figure{box-shadow:none}
+.trip figure span{border-radius:3px}
+.plan-list summary::after{border-radius:4px}
+.nav .dd ul,.nav ul{border-radius:6px}
+.menu-btn{border-radius:6px}
+.nav::after{display:none}
+.logo b i,.logo i{font-family:var(--font)!important;font-size:1em!important;font-style:normal!important;font-weight:400!important;line-height:inherit!important}
+.nav::before{display:none!important}
+@media (min-width:981px){.nav>a,.nav .dd>button{white-space:nowrap}.nav .btn{white-space:nowrap}}
+@media (min-width:981px) and (max-width:1320px){.site-head .logo b{font-size:1.25rem}.site-head .logo small{font-size:.58rem}.nav{gap:.1rem}.nav>a,.nav .dd>button{padding-inline:.5rem;font-size:.88rem}.nav .btn{padding:.7rem .9rem;font-size:.72rem}}
+@media (min-width:981px) and (max-width:1120px){.site-head .logo small{display:none}.nav>a[href="about.html"]{display:none}}
