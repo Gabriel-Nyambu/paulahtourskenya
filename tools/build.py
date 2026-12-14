@@ -1210,91 +1210,62 @@ def cta_band(h2='Tell us how you want to travel', lead='Share your dates, group 
 # ---------------------------------------------------------------- pages
 def home():
     dest = ''.join(f'''<a class="dest" href="{k}.html">{img(c["card"], c["alt_card"], sizes="25vw")}<div><small>{e(c["tagline"])}</small><h3>{c["name"]}</h3><p>{e(c["facts"][0][1])} is best</p></div></a>''' for k, c in COUNTRIES.items())
-    trips = ''.join(trip_card(t) for t in [TRIP[x] for x in ['classic-kenya-safari','serengeti-migration-safari','uganda-gorillas-chimpanzees-safari','rwanda-gorilla-express','bush-and-beach-kenya-safari','east-africa-grand-safari']])
-    svc = ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in SERVICES)
+    trips = ''.join(trip_card(t) for t in [TRIP[x] for x in ['classic-kenya-safari', 'serengeti-migration-safari', 'uganda-gorillas-chimpanzees-safari']])
     exp = ''.join(f'<a href="experiences.html"><figure>{img(i, alt)}</figure><h3>{e(n)}</h3><p>{e(d)}</p></a>' for n, i, alt, d in EXPERIENCES)
-    wild = ''.join(f'<article>{img(i, alt)}<div><h3>{e(n)}</h3><p>{e(d)}</p></div></article>' for n, i, alt, d in WILD)
-    why = ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in WHY)
-    ticker = ''.join(f'<span>{e(x)}</span>' for x in ['Maasai Mara', 'Great Migration', 'Amboseli', 'Kilimanjaro', 'Serengeti', 'Ngorongoro', 'Tsavo', 'Mountain gorillas', 'Chimpanzees', 'Zanzibar', 'Diani Beach', 'Big Five', 'Murchison Falls', 'Lake Nakuru'])
     import json as _j
     m0 = int(TODAY[5:7]) - 1
-    lm, ls, lk, lw = LIVE[m0]
-    live = f'''<section class="wrap live rv" aria-label="This month in East Africa" data-live='{e(_j.dumps(LIVE))}'><span class="pulse" aria-hidden="true"></span><div><small>Right now · <span data-live-month>{lm}</span></small><p><b data-live-where>{e(ls)}</b>: <span data-live-why>{e(lw)}</span></p></div><a class="link" data-live-link href="{lk}.html">Read the guide</a><a class="link" href="when-to-go.html#months">Every month</a></section>'''
-    parks_strip = ''.join(park_card(k) for k in ['masai-mara', 'serengeti', 'amboseli', 'ngorongoro', 'tsavo', 'zanzibar', 'bwindi', 'volcanoes'])
+    live_data = [[m, w, k, why, PG[k]['img']] for m, w, k, why in LIVE]
+    lm, ls, lk, lw, li = live_data[m0]
     body = f'''
-<section class="hero">{img('hero-mara-crossing', 'Wildebeest crossing the Mara River during the Great Migration', eager=True)}<div class="wrap">
+<section class="hero cine">{img('hero-mara-crossing', 'Wildebeest crossing the Mara River during the Great Migration', eager=True)}<div class="wrap">
 <span class="eyebrow">Kenya · Tanzania · Rwanda · Uganda</span>
-<h1>Private safaris in Kenya, Tanzania, Rwanda <em>&amp; Uganda</em></h1>
-<p class="lead">Tailor-made by a Kenyan team. Big cats in the Maasai Mara, elephants under Kilimanjaro, gorillas in the mist, and the beach at the end.</p>
-<div class="cta"><a class="btn clay" href="contact.html">Plan my safari</a><a class="btn ghost" href="itineraries.html">Explore itineraries</a></div></div></section>
+<h1>Private safaris in East Africa, <em>planned by Kenyans</em></h1>
+<p class="lead">The Mara's big cats, elephants under Kilimanjaro, gorillas in the mist. Your route, your pace, your own guide.</p>
+<div class="cta"><a class="btn clay" href="contact.html">Plan my safari</a><a class="btn ghost" href="itineraries.html">See the itineraries</a></div></div></section>
 <div class="wrap finder"><form id="finder" aria-label="Find a safari">
 <label for="f-dest">Destination<select id="f-dest"><option value="all">All of East Africa</option>{"".join(f'<option value="{k}">{c["name"]}</option>' for k,c in COUNTRIES.items())}</select></label>
 <label for="f-len">Length<select id="f-len"><option value="all">Any length</option><option value="short">Up to 7 days</option><option value="medium">8 to 10 days</option><option value="long">11 days or more</option></select></label>
 <label for="f-veh">Style<select id="f-veh"><option value="all">Any style</option><option value="classic">Classic</option><option value="family">Family</option><option value="adventure">Adventure</option><option value="honeymoon">Honeymoon</option><option value="beach">Bush and beach</option></select></label>
 <button class="btn clay" type="submit">Find itineraries</button></form></div>
 
-<section class="wrap trust" aria-label="Why travellers choose us">
-<div><b><span data-count="4">4</span> countries</b><span>Kenya, Tanzania, Rwanda and Uganda</span></div>
-<div><b><span data-count="100">100</span>% private</b><span>your own vehicle and driver-guide</span></div>
-<div><b><span data-count="{len(TRIPS)}">{len(TRIPS)}</span> itineraries</b><span>across four countries, every one tailor-made</span></div>
-<div><b><span data-count="{len(PG)}">{len(PG)}</span> park guides</b><span>in-depth guides to East Africa's best parks</span></div>
-<div><b>24/7</b><span>support from our team while you travel</span></div>
-</section>
-<div class="ticker" aria-hidden="true"><div>{ticker}{ticker}</div></div>
-{live}
+<section class="band intro" aria-labelledby="intro-h"><div class="wrap rv">
+<span class="eyebrow">Who we are</span>
+<h2 id="intro-h">We plan the route, the camps and the guide who meets you at the airport. <em>You just go.</em></h2>
+<ul class="intro-stats">
+<li><b><span data-count="4">4</span></b>countries</li>
+<li><b><span data-count="{len(TRIPS)}">{len(TRIPS)}</span></b>tailor-made itineraries</li>
+<li><b><span data-count="100">100</span>%</b>private vehicle and guide</li>
+<li><b>24/7</b>support on safari</li>
+</ul></div></section>
 
 <section class="band sand" aria-labelledby="dest-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Destinations</span><h2 id="dest-h">Four countries, <em>one team</em></h2></div><p class="lead">Kenya is home. Tanzania, Rwanda and Uganda are a border or short flight away, and combine naturally on one trip.</p></div>
+<div class="head"><div><span class="eyebrow">Destinations</span><h2 id="dest-h">Four countries, <em>one team</em></h2></div><p class="lead">Kenya is home. Tanzania, Rwanda and Uganda are a border away and combine naturally on one trip. <a class="link" href="park-guides.html">Explore {len(PG)} park guides</a></p></div>
 <div class="dest-grid">{dest}</div></div></section>
 
-<section class="band" aria-labelledby="pg-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Park guides</span><h2 id="pg-h">Our park <em>guides</em></h2></div><p class="lead">In-depth guides to {len(PG)} parks and reserves: why go, the best months, where to stay and how to get there. <a class="link" href="park-guides.html">All park guides</a></p></div>
-<div class="pgrid">{parks_strip}</div></div></section>
-
-<section class="band earth" aria-labelledby="exp-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Experiences</span><h2 id="exp-h">More than a game drive</h2></div><div class="scroll-btns" data-scroller="exp-track"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div></div>
-<div class="exp" id="exp-track" aria-label="Safari experiences">{exp}</div></div></section>
-
 <section class="band" aria-labelledby="trips-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Featured itineraries</span><h2 id="trips-h">Itineraries to <em>start from</em></h2></div><p class="lead">Classic routes, family trips, primates and honeymoons. Every itinerary is a starting point we tailor to you.</p></div>
-<div class="trip-grid">{trips}</div>
+<div class="head"><div><span class="eyebrow">Signature safaris</span><h2 id="trips-h">Three ways <em>to begin</em></h2></div><p class="lead">The classic Kenya circuit, the Serengeti migration and gorillas in Uganda. Every one is a starting point we shape around you.</p></div>
+<div class="trip-grid three">{trips}</div>
 <p class="center mt"><a class="btn dark" href="itineraries.html">View all {len(TRIPS)} itineraries</a></p></div></section>
 
-<section class="band" aria-labelledby="wild-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Wildlife highlights</span><h2 id="wild-h">What you will see</h2></div><p class="lead">East Africa holds the Big Five, the Great Migration and most of the world\'s mountain gorillas.</p></div>
-<div class="wild">{wild}</div></div></section>
+<section class="band earth" aria-labelledby="exp-h"><div class="wrap">
+<div class="head"><div><span class="eyebrow">Experiences</span><h2 id="exp-h">More than a <em>game drive</em></h2></div><div class="scroll-btns" data-scroller="exp-track"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div></div>
+<div class="exp" id="exp-track" aria-label="Safari experiences">{exp}</div></div></section>
 
-<section class="band sand" aria-labelledby="when-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Best time to travel</span><h2 id="when-h">When to go, month by month</h2></div><p class="lead">There is a good park somewhere every month. These are the broad patterns; we will match your dates to the best places.</p></div>
-{months_rows(COUNTRIES)}
-<p class="mt"><a class="link" href="when-to-go.html">Read the full when-to-go guide</a></p></div></section>
+<section class="band now" aria-labelledby="now-h" data-live='{e(_j.dumps(live_data))}'><div class="wrap now-grid">
+<figure class="rv">{img(li, 'Safari scene in ' + ls, cls='now-img')}</figure>
+<div class="rv"><span class="eyebrow">Right now · <span data-live-month>{lm}</span></span>
+<h2 id="now-h">This month, go to <em data-live-where>{e(ls)}</em></h2>
+<p class="lead" data-live-why>{e(lw)}</p>
+<p class="now-links"><a class="btn dark" data-live-link href="{lk}.html">Read the park guide</a><a class="link" href="when-to-go.html#months">Where to go every month</a></p></div></div></section>
 
-<section class="band" aria-labelledby="svc-h"><div class="wrap split">
-<div><span class="eyebrow">How we travel</span><h2 id="svc-h">Private, custom and <em>tailor-made</em></h2><p class="lead">Every African Nature Trek Safaris safari is built around your goals and the type of group you are, whether a couple, a family or a company team.</p><div class="svc mt">{svc}</div></div>
-<figure>{img('tanzania-game-drive', 'Safari vehicle parked beneath an acacia tree')}</figure></div></section>
-
-<section class="band" aria-labelledby="note-h"><div class="wrap note-from rv">
+<section class="band sand" aria-labelledby="note-h"><div class="wrap note-from rv">
 <span class="eyebrow" style="justify-content:center">A note from our team</span><h2 id="note-h" class="sr" style="position:absolute;left:-9999px">A note from our team</h2>
-<p>We plan every trip ourselves: the route, the lodges and the guide who meets you at the airport. When you message us on WhatsApp, you reach the same people who look after you on the road.</p>
-<div class="sign">Karibu, and see you on safari<small>The African Nature Trek Safaris team</small></div></div></section>
-
-
-<section class="band sand" aria-labelledby="why-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Why African Nature Trek Safaris</span><h2 id="why-h">Kenyan know-how, honest prices</h2></div></div>
-<div class="why">{why}</div></div></section>
-
-<section class="band" aria-labelledby="gd-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Planning</span><h2 id="gd-h">Safari guides</h2></div></div>
-<div class="gcards"><a class="rv" href="when-to-go.html"><small>Travel by month</small><h3>When to go</h3><p>Our top park for every month, and where the migration is.</p><em>Read the guide</em></a><a class="rv" href="safari-cost.html"><small>Budgets</small><h3>What a safari costs</h3><p>2026 park fees, gorilla permits, lodge levels and ways to save.</p><em>Read the guide</em></a><a class="rv" href="safari-guide.html"><small>Safari 101</small><h3>Plan, pack and tip</h3><p>Vehicles, a day on safari, packing, health, visas and tipping.</p><em>Read the guide</em></a></div></div></section>
-
-<section class="band sand" aria-labelledby="faq-h"><div class="wrap split" style="align-items:start">
-<div><span class="eyebrow">Questions</span><h2 id="faq-h">Before you book</h2><p class="lead">Anything else, ask us on WhatsApp at {PHONE}.</p></div>
-{faq_html(FAQ_HOME)}</div></section>
-{cta_band()}'''
+<p>We plan every trip ourselves, and we answer our own WhatsApp. The people who help you choose the camps are the same people who look after you on the road.</p>
+<div class="sign">Karibu, and see you on safari<small>The African Nature Trek Safaris team</small></div></div></section>'''
     page('index.html', 'Kenya Safari Tours & East Africa Safaris | African Nature Trek Safaris',
-         'Private, tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda from a Kenyan safari team. Maasai Mara, Amboseli, Tsavo and gorilla trekking. Gorilla trekking, the Great Migration and Diani beach.',
+         'Private, tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda from a Kenyan safari team: the Maasai Mara, the Serengeti migration, Amboseli and gorilla trekking.',
          body, cur='index.html', preload='hero-mara-crossing',
-         graph=[{'@type': 'ItemList', 'name': 'Safari itineraries', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + t['id'] + '.html', 'name': t['title']} for i, t in enumerate(TRIPS)]}, faq_ld(FAQ_HOME)])
+         graph=[{'@type': 'ItemList', 'name': 'Safari itineraries', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + t['id'] + '.html', 'name': t['title']} for i, t in enumerate(TRIPS)]}])
 
 def destination(k):
     c = COUNTRIES[k]

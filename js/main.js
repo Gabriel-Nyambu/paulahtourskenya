@@ -261,6 +261,8 @@
       $('[data-live-where]', live).textContent = data[1];
       $('[data-live-why]', live).textContent = data[3];
       $('[data-live-link]', live).setAttribute('href', data[2] + '.html');
+      const im = $('.now-img', live);
+      if (im && data[4]) { im.src = 'images/' + data[4] + '.webp'; im.alt = 'Safari scene in ' + data[1]; }
     } catch (err) { /* keep the server-rendered month */ }
   }
 }
