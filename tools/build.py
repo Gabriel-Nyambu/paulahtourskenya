@@ -1125,7 +1125,7 @@ def footer():
 {f'<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p>' if NEWS else ''}</div>
 <div><h2>Destinations</h2><ul>{dest}<li><a href="when-to-go.html">When to go</a></li></ul></div>
 <div><h2>Itineraries</h2><ul>{tr}<li><a href="itineraries.html">All itineraries</a></li><li><a href="experiences.html">Experiences</a></li></ul></div>
-<div><h2>Contact</h2><ul><li>Diani, Kenya</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li></ul><h2 class="mt">Follow</h2><ul>{soc}</ul></div>
+<div><h2>Contact</h2><ul><li>{BASE}{', Kenya' if BASE != 'Kenya' else ''}</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li></ul>{f'<h2 class="mt">Follow</h2><ul>{soc}</ul>' if soc else ''}</div>
 </div><div class="wrap base"><span>© 2026 African Nature Trek Safaris | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
 <a class="wa" href="{WA}" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-ico">{WA_SVG}</span><span class="wa-txt">Chat with us</span></a>
 <script src="js/main.js" defer></script>'''
@@ -1469,7 +1469,7 @@ def contact():
 <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
 <dt>Office</dt><dd>{BASE}{', Kenya' if BASE != 'Kenya' else ''}</dd>
 <dt>Hours</dt><dd>8:00am to 5:00pm, with 24/7 support for guests on safari</dd>
-<dt>Social</dt><dd>{" · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOCIAL.items())}</dd></dl></div>
+{('<dt>Social</dt><dd>' + " · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOCIAL.items()) + '</dd>') if SOCIAL else ''}</dl></div>
 <div class="faq mt">{"".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ_HOME[1:4])}</div></aside></div></section>'''
     page('contact.html', 'Contact African Nature Trek Safaris | Plan Your Safari',
          f'Plan a private safari in Kenya, Tanzania, Rwanda or Uganda. Call or WhatsApp {PHONE}, email {EMAIL}, or send an enquiry. Office in {BASE}.',
@@ -1547,7 +1547,7 @@ def footer():
 <div><h2>Destinations</h2><ul>{dest}{pk}<li><a href="park-guides.html">All park guides</a></li></ul></div>
 <div><h2>Itineraries</h2><ul>{tr}<li><a href="itineraries.html">All itineraries</a></li><li><a href="experiences.html">Experiences</a></li></ul></div>
 <div><h2>Guides</h2><ul>{gd}</ul></div>
-<div><h2>Contact</h2><ul><li>Diani, Kenya</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li><li><a href="contact.html">Enquiry form</a></li></ul><h2 class="mt">Follow</h2><ul>{soc}</ul></div>
+<div><h2>Contact</h2><ul><li>{BASE}{', Kenya' if BASE != 'Kenya' else ''}</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li><li><a href="contact.html">Enquiry form</a></li></ul>{f'<h2 class="mt">Follow</h2><ul>{soc}</ul>' if soc else ''}</div>
 </div><div class="wrap base"><span>© 2026 African Nature Trek Safaris | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
 <a class="wa" href="{WA}" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-ico">{WA_SVG}</span><span class="wa-txt">Chat with us</span></a>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
