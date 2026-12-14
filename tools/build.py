@@ -1,17 +1,19 @@
 import re
 #!/usr/bin/env python3
-"""Builds the static Paulah Tours Kenya site into OUT. Run: python3 build.py"""
+"""Builds the static African Nature Trek Safaris site into OUT. Run: python3 build.py"""
 import json, html, os, datetime
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + os.sep
-SITE = 'https://www.paulahtourskenya.com/'
-BRAND = 'Paulah Tours Kenya'
-PHONE = '+254 707 131 299'; PHONE_RAW = '+254707131299'
-EMAIL = 'info@paulahtourskenya.com'
-WA = 'https://wa.me/254707131299'
-SOCIAL = {'Facebook': 'https://www.facebook.com/profile.php?id=100028132038651',
-          'Instagram': 'https://www.instagram.com/paulah_tours/',
-          'X (Twitter)': 'https://twitter.com/PaulahTours'}
-NEWS = 'http://eepurl.com/iJXSiU'
+# >>> PLACEHOLDERS: African Nature Trek Safaris contact details are not confirmed yet.
+# Replace these values (and BASE) when Gabriel sends them, then rerun this script.
+SITE = 'https://www.africannaturetreksafaris.com/'  # PLACEHOLDER domain
+BRAND = 'African Nature Trek Safaris'
+PHONE = '+254 700 000 000'; PHONE_RAW = '+254700000000'  # PLACEHOLDER phone / WhatsApp
+EMAIL = 'info@africannaturetreksafaris.com'  # PLACEHOLDER email
+WA = 'https://wa.me/254700000000'  # PLACEHOLDER WhatsApp
+BASE = 'Kenya'  # PLACEHOLDER office town, e.g. 'Nairobi' or 'Diani'
+SOCIAL = {}  # PLACEHOLDER: add {'Facebook': url, 'Instagram': url} when known
+NEWS = ''  # PLACEHOLDER mailing-list URL; the link is hidden while empty
+# <<< PLACEHOLDERS
 TODAY = datetime.date(2026, 12, 14).isoformat()
 e = html.escape
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
@@ -37,13 +39,13 @@ COUNTRIES = {
    more=[('Meru National Park','Quiet, rivers and doum palms, where Elsa the lioness of Born Free was released.'),('Lake Naivasha and Hell\'s Gate','Boat rides among hippos and cycling past giraffe and zebra in the gorge.'),('Nairobi National Park','Rhino and lion with the city skyline behind them, ideal on an arrival or departure day.'),('Shimba Hills and Diani Beach','Forest elephants and sable antelope above the coast, then white sand at Diani, where we are based.')],
    faq=[('When is the Great Migration in the Maasai Mara?','The herds usually arrive in the Mara from about July and stay until around October, with the Mara River crossings most likely from late July to September. Timing shifts each year with the rains.'),
         ('Do I need a visa for Kenya?','Most visitors need a Kenya Electronic Travel Authorisation (eTA), applied for online before you fly. Check the current rules for your passport before booking flights.'),
-        ('Can I combine a Kenya safari with the beach?','Yes. We are based in Diani, so many of our safaris start or end at the coast. Tsavo and Amboseli are the easiest parks to combine with Diani or Mombasa.'),
+        ('Can I combine a Kenya safari with the beach?','Yes. Many of our safaris start or end at the coast. Tsavo and Amboseli are the easiest parks to combine with Diani or Mombasa.'),
         ('Jeep or bus safari?','Our 4x4 Land Cruiser jeeps have pop-up roofs and reach more remote tracks. Safari minibuses cost a little less per person. Both are private to your group.')]),
  'tanzania': dict(name='Tanzania', hero='tanzania-hero', card='serengeti-migration',
    alt_hero='Sunset over acacia trees in the Serengeti, Tanzania',
    alt_card='Wildebeest grazing under an acacia in the Serengeti',
    title='Tanzania Safari Tours | Serengeti, Ngorongoro & Zanzibar',
-   desc='Tailor-made Tanzania safaris with Paulah Tours: the Serengeti migration, Ngorongoro Crater, Tarangire and Zanzibar beaches. Combine easily with Kenya.',
+   desc='Tailor-made Tanzania safaris with African Nature Trek Safaris: the Serengeti migration, Ngorongoro Crater, Tarangire and Zanzibar beaches. Combine easily with Kenya.',
    h1='Tanzania, <em>the endless plains</em>',
    lead='The Serengeti, the Ngorongoro Crater and Tarangire\'s baobabs form one of the great safari circuits on earth, and Zanzibar is a short flight away. We plan Tanzania on its own or as a cross-border trip from Kenya.',
    tagline='Serengeti, Ngorongoro and Zanzibar',
@@ -63,7 +65,7 @@ COUNTRIES = {
    alt_hero='Silverback mountain gorilla resting in Volcanoes National Park, Rwanda',
    alt_card='Mountain gorilla among green leaves in Volcanoes National Park',
    title='Rwanda Gorilla Trekking Tours | Volcanoes National Park',
-   desc='Rwanda gorilla trekking safaris in Volcanoes National Park, chimpanzees in Nyungwe and Big Five in Akagera. Permits arranged by Paulah Tours.',
+   desc='Rwanda gorilla trekking safaris in Volcanoes National Park, chimpanzees in Nyungwe and Big Five in Akagera. Permits arranged by African Nature Trek Safaris.',
    h1='Rwanda, <em>an hour with the gorillas</em>',
    lead='Rwanda packs mountain gorillas, chimpanzees and a Big Five savanna into a small, safe and beautifully kept country. Most trips begin in Kigali and reach Volcanoes National Park in about two and a half hours.',
    tagline='Mountain gorillas and volcano forests',
@@ -80,7 +82,7 @@ COUNTRIES = {
    alt_hero='Ranger in the misty forest of Bwindi Impenetrable National Park, Uganda',
    alt_card='Tree-climbing lion resting in a fig tree, Queen Elizabeth National Park',
    title='Uganda Safari Tours | Bwindi Gorillas, Kibale Chimps, Murchison Falls',
-   desc='Uganda safaris with Paulah Tours: gorilla trekking in Bwindi, chimpanzees in Kibale, tree-climbing lions in Queen Elizabeth and Murchison Falls.',
+   desc='Uganda safaris with African Nature Trek Safaris: gorilla trekking in Bwindi, chimpanzees in Kibale, tree-climbing lions in Queen Elizabeth and Murchison Falls.',
    h1='Uganda, <em>the pearl of Africa</em>',
    lead='Gorillas in Bwindi, chimpanzees in Kibale, tree-climbing lions in Ishasha and the Nile forcing through a gorge at Murchison Falls. Uganda is the most varied primate and savanna combination in East Africa.',
    tagline='Gorillas, chimpanzees and the Nile',
@@ -151,7 +153,7 @@ TRIPS = [
       parks=['Ol Pejeta and Laikipia','Maasai Mara National Reserve']),
  dict(id='bush-and-beach-kenya-safari', title='Kenya Bush & Beach', days=9, style='Beach', countries=['kenya'], img='tsavo-elephants', img_alt='Red-dusted elephants in Tsavo East National Park',
       route=['Diani','Tsavo East','Amboseli','Tsavo West','Diani'], price=2450, tags=['Coast pickup','Red elephants','Beach days'],
-      summary='Our home route from Diani: Tsavo\'s red elephants, Kilimanjaro over Amboseli, the springs of Tsavo West, then four nights back on the white sand.',
+      summary='Our coast route from Diani: Tsavo\'s red elephants, Kilimanjaro over Amboseli, the springs of Tsavo West, then four nights back on the white sand.',
       stops=[('Days 1–2','Tsavo East','Pickup at your Diani or Mombasa hotel and inland to Tsavo East: red elephants, Mudanda Rock and the Galana River.','Voi Safari Lodge or similar'),
              ('Days 3–4','Amboseli','Elephant families beneath Kilimanjaro, with a full day and a bush picnic.','Kibo Safari Camp or similar'),
              ('Day 5','Tsavo West','Mzima Springs and the Shetani lava flow in Kenya\'s wildest park.','Kilaguni Serena Safari Lodge or similar'),
@@ -301,7 +303,7 @@ DETAIL = {
    notes=['Children aged 13 and under pay 70% of the adult price in their own room, or 50% sharing with adults.', 'Some camps set minimum ages for walking safaris; we choose camps that welcome families.', 'Long drives are broken with stops; ask us about flying into the Mara to shorten them.', 'Family rooms and connecting tents are limited in peak season, so book early.']),
 
  'bush-and-beach-kenya-safari': dict(start='Diani or Mombasa', end='Diani', best='Year-round; July to October and January to March are driest.', level='Classic safari lodges and a Diani beach hotel',
-   overview=['Our home route, starting and ending on the coast at Diani where we are based. Five days in Kenya\'s southern parks take in Tsavo East\'s red elephants, Amboseli\'s Kilimanjaro views and Tsavo West\'s springs and lava flows, then you finish with four nights on the beach.',
+   overview=['Our coast route, starting and ending at Diani on Kenya\'s south coast. Five days in Kenya\'s southern parks take in Tsavo East\'s red elephants, Amboseli\'s Kilimanjaro views and Tsavo West\'s springs and lava flows, then you finish with four nights on the beach.',
              'It is ideal if you are already on holiday at the coast, or want a safari and a beach week without any internal flights.'],
    highlights=['Pickup from your hotel in Diani or Mombasa', 'Red-dusted elephants in Tsavo East', 'Kilimanjaro views over Amboseli', 'Mzima Springs and its underwater hippo viewing', 'A dhow trip to Kisite Marine Park', 'Four nights on Diani Beach'],
    days=[('Diani to Tsavo East','Pickup at 6:30am and inland to Tsavo East, arriving for lunch. Afternoon game drive among red elephants on the open plains.','About 4 hours, 220 km',LD,'Voi Safari Lodge'),
@@ -530,7 +532,7 @@ TRIP_FAQ = [('Are these the exact camps and lodges?','Yes. These are the camps w
 # best: 2 best, 1 good, 0 rainy; table rows: (Weather, Wildlife, Crowds, Rates) for high vs low season
 PG = {}
 PG['masai-mara'] = dict(name='Maasai Mara National Reserve', country='kenya', img='masai-mara-lion', short='Maasai Mara',
-  title='Maasai Mara Safari Guide: When to Go, Where to Stay & Tours | Paulah Tours',
+  title='Maasai Mara Safari Guide: When to Go, Where to Stay & Tours | African Nature Trek Safaris',
   desc='Complete Maasai Mara safari guide: Great Migration river crossings, big cats, conservancies, balloon safaris, best time to visit, park fees, lodges and Mara itineraries.',
   h1='Maasai Mara, <em>the plains of the big cats</em>',
   lead='Kenya\'s most celebrated reserve: open grassland, lion prides at every turn and, from about July to October, the Great Migration thundering across the Mara River.',
@@ -555,7 +557,7 @@ PG['masai-mara'] = dict(name='Maasai Mara National Reserve', country='kenya', im
        ('Is the Mara better than the Serengeti?','They are one ecosystem. The Mara is smaller and easier to reach, with dense predators and the July to October crossings. The Serengeti is vast and holds the herds for the rest of the year.')])
 
 PG['amboseli'] = dict(name='Amboseli National Park', country='kenya', img='amboseli-elephants', short='Amboseli',
-  title='Amboseli National Park Safari Guide: Elephants & Kilimanjaro | Paulah Tours',
+  title='Amboseli National Park Safari Guide: Elephants & Kilimanjaro | African Nature Trek Safaris',
   desc='Amboseli safari guide: big-tusked elephants with Mount Kilimanjaro behind, Observation Hill, the swamps, the best time to visit, park fees, lodges and Amboseli itineraries.',
   h1='Amboseli, <em>elephants beneath Kilimanjaro</em>',
   lead='Africa\'s highest mountain on the horizon, family herds of elephant crossing the dust, and swamps fed by Kilimanjaro\'s snowmelt. Amboseli is the postcard of Kenya.',
@@ -577,13 +579,13 @@ PG['amboseli'] = dict(name='Amboseli National Park', country='kenya', img='ambos
        ('What is the park fee?','In 2026 the Kenya Wildlife Service fee for non-resident adults is about US$90 per person a day. Our prices include park fees.')])
 
 PG['tsavo'] = dict(name='Tsavo East and Tsavo West', country='kenya', img='tsavo-elephants', short='Tsavo',
-  title='Tsavo East & Tsavo West Safari Guide: Red Elephants & Mzima Springs | Paulah Tours',
+  title='Tsavo East & Tsavo West Safari Guide: Red Elephants & Mzima Springs | African Nature Trek Safaris',
   desc='Tsavo safari guide: red-dusted elephants, Mzima Springs, Shetani lava flow, Mudanda Rock and the easiest safari from Diani and Mombasa. When to go, lodges and itineraries.',
   h1='Tsavo, <em>the red wilderness</em>',
   lead='Kenya\'s largest protected area, a few hours from the beach. Red elephants, volcanic hills, crystal springs and the legend of the man-eaters.',
   facts=[('Area','About 22,000 km² across the two parks'),('From Diani','About 3 to 4 hours to the Voi gate'),('Best time','June to October; January to March'),('Known for','Red elephants, Mzima Springs, lava flows')],
   intro=['Tsavo East and Tsavo West are divided by the Nairobi–Mombasa highway and together cover more ground than many countries\' entire park systems. Tsavo East is flat, open and dry, its elephants coated in red dust. Tsavo West is hillier and greener, with springs, lava flows and a rhino sanctuary.',
-         'Because we are based in Diani, Tsavo is our backyard. It is the easiest real safari from the coast, and it pairs naturally with Amboseli on the way to or from Nairobi.'],
+         'Tsavo is the coast\'s backyard. It is the easiest real safari from the coast, and it pairs naturally with Amboseli on the way to or from Nairobi.'],
   reasons=[('Red elephants','Tsavo\'s elephants dust themselves in the iron-rich soil and turn a deep red. Herds gather at the Voi waterholes and along the Galana River.',['Large herds in Tsavo East','Busy waterholes in the dry season','Aruba Dam and the Galana River']),
            ('Mzima Springs','Water filtered through volcanic rock bubbles up crystal clear in Tsavo West. An underwater viewing chamber lets you watch hippos and crocodiles from below.',['Underwater hippo viewing','Short guided nature walk','Shaded picnic spot']),
            ('Volcanic landscapes','The Shetani lava flow, the Chaimu crater and the Yatta Plateau, one of the world\'s longest lava flows, give Tsavo a raw, dramatic look.',['Shetani lava flow in Tsavo West','Mudanda Rock above a waterhole','Lugard Falls on the Galana River']),
@@ -599,7 +601,7 @@ PG['tsavo'] = dict(name='Tsavo East and Tsavo West', country='kenya', img='tsavo
        ('What is the park fee?','About US$80 per non-resident adult a day in 2026 for each park, included in our prices.')])
 
 PG['lake-nakuru'] = dict(name='Lake Nakuru National Park', country='kenya', img='lake-nakuru-rhino', short='Lake Nakuru',
-  title='Lake Nakuru National Park Safari Guide: Rhinos & Flamingos | Paulah Tours',
+  title='Lake Nakuru National Park Safari Guide: Rhinos & Flamingos | African Nature Trek Safaris',
   desc='Lake Nakuru safari guide: black and white rhino, Rothschild\'s giraffe, flamingos and pelicans in the Great Rift Valley. Best time, park fees, lodges and itineraries.',
   h1='Lake Nakuru, <em>rhinos of the Rift Valley</em>',
   lead='A soda lake on the floor of the Great Rift Valley, ringed by acacia forest and cliffs, and one of the best places in Kenya to see rhino.',
@@ -621,7 +623,7 @@ PG['lake-nakuru'] = dict(name='Lake Nakuru National Park', country='kenya', img=
        ('What is the park fee?','About US$90 per non-resident adult a day in 2026, included in our prices.')])
 
 PG['ol-pejeta'] = dict(name='Ol Pejeta and Laikipia', country='kenya', img='ol-pejeta-rhino', short='Ol Pejeta',
-  title='Ol Pejeta Conservancy & Laikipia Safari Guide: Rhinos & Chimpanzees | Paulah Tours',
+  title='Ol Pejeta Conservancy & Laikipia Safari Guide: Rhinos & Chimpanzees | African Nature Trek Safaris',
   desc='Ol Pejeta and Laikipia safari guide: East Africa\'s largest black rhino sanctuary, the last northern white rhinos, Sweetwaters chimpanzees, night drives and Mount Kenya views.',
   h1='Ol Pejeta, <em>a rhino stronghold under Mount Kenya</em>',
   lead='A private conservancy on the Laikipia Plateau where black rhino, the last two northern white rhinos and rescued chimpanzees are protected beneath Mount Kenya.',
@@ -643,7 +645,7 @@ PG['ol-pejeta'] = dict(name='Ol Pejeta and Laikipia', country='kenya', img='ol-p
        ('What does it cost to enter?','Ol Pejeta charges its own conservancy fee, which is included in our itineraries.')])
 
 PG['samburu'] = dict(name='Samburu National Reserve', country='kenya', img='samburu-giraffe', short='Samburu',
-  title='Samburu National Reserve Safari Guide: The Samburu Special Five | Paulah Tours',
+  title='Samburu National Reserve Safari Guide: The Samburu Special Five | African Nature Trek Safaris',
   desc='Samburu safari guide: reticulated giraffe, Grevy\'s zebra, gerenuk, Beisa oryx and Somali ostrich along the Ewaso Ng\'iro River. Best time, lodges, how to get there.',
   h1='Samburu, <em>Kenya\'s wild north</em>',
   lead='Dry hills, doum palms and the Ewaso Ng\'iro River, with northern species you will not find in the Mara or Amboseli.',
@@ -665,7 +667,7 @@ PG['samburu'] = dict(name='Samburu National Reserve', country='kenya', img='samb
        ('Is Samburu good for a first safari?','Yes, as part of a longer trip with the Mara. On its own it lacks the migration and the big plains.')])
 
 PG['serengeti'] = dict(name='Serengeti National Park', country='tanzania', img='serengeti-migration', short='Serengeti',
-  title='Serengeti Safari Guide: Great Migration Month by Month, Lodges & Tours | Paulah Tours',
+  title='Serengeti Safari Guide: Great Migration Month by Month, Lodges & Tours | African Nature Trek Safaris',
   desc='Serengeti safari guide: where the Great Migration is each month, calving in Ndutu, Mara River crossings, big cats at Seronera, balloon flights, park fees and itineraries.',
   h1='The Serengeti, <em>endless plains</em>',
   lead='Nearly 15,000 square kilometres of grassland, kopjes and river forest, home to the Great Migration for most of the year and to some of Africa\'s largest predator populations.',
@@ -687,7 +689,7 @@ PG['serengeti'] = dict(name='Serengeti National Park', country='tanzania', img='
        ('Should I fly or drive?','Most of our guests drive: it lets you visit Tarangire and the crater on the way. Coming from Kenya, the Serengeti links to the Maasai Mara by road through the Isebania border. Flying only makes sense on a fly-in safari or a short trip.')])
 
 PG['ngorongoro'] = dict(name='Ngorongoro Crater', country='tanzania', img='ngorongoro-crater', short='Ngorongoro',
-  title='Ngorongoro Crater Safari Guide: Black Rhino & the Crater Floor | Paulah Tours',
+  title='Ngorongoro Crater Safari Guide: Black Rhino & the Crater Floor | African Nature Trek Safaris',
   desc='Ngorongoro Crater guide: a 600 m deep volcanic caldera with black rhino, lion and elephant. Crater fees, best time, rim lodges, Olduvai Gorge and itineraries.',
   h1='Ngorongoro, <em>a world inside a crater</em>',
   lead='The largest intact volcanic caldera on earth, its floor a natural enclosure of grassland, swamp and soda lake, with one of the densest populations of predators in Africa.',
@@ -709,7 +711,7 @@ PG['ngorongoro'] = dict(name='Ngorongoro Crater', country='tanzania', img='ngoro
        ('Is it worth it?','Yes. Few places guarantee so much wildlife in a single morning, and it is the best chance of black rhino in northern Tanzania.')])
 
 PG['tarangire'] = dict(name='Tarangire National Park', country='tanzania', img='tarangire-elephants', short='Tarangire',
-  title='Tarangire National Park Safari Guide: Elephants & Baobabs | Paulah Tours',
+  title='Tarangire National Park Safari Guide: Elephants & Baobabs | African Nature Trek Safaris',
   desc='Tarangire safari guide: huge dry-season elephant herds, ancient baobabs, the Tarangire River and Silale Swamp. Best time to visit, lodges and Tanzania itineraries.',
   h1='Tarangire, <em>land of giants</em>',
   lead='Ancient baobab trees and some of the largest elephant herds in Tanzania, gathered along the Tarangire River in the dry season.',
@@ -731,7 +733,7 @@ PG['tarangire'] = dict(name='Tarangire National Park', country='tanzania', img='
        ('Are tsetse flies a problem?','Tsetse flies are present in some areas. Wear light, neutral colours and avoid dark blue and black.')])
 
 PG['zanzibar'] = dict(name='Zanzibar', country='tanzania', img='zanzibar-stone-town', short='Zanzibar',
-  title='Zanzibar Travel Guide: Stone Town, Beaches & Safari Add-ons | Paulah Tours',
+  title='Zanzibar Travel Guide: Stone Town, Beaches & Safari Add-ons | African Nature Trek Safaris',
   desc='Zanzibar guide: Stone Town\'s alleys, spice tours, Jozani Forest, Mnemba Atoll snorkelling and the best beaches. When to go and how to combine Zanzibar with a safari.',
   h1='Zanzibar, <em>spice island</em>',
   lead='Stone Town\'s carved doors and narrow lanes, spice farms, and white-sand beaches on the Indian Ocean. The classic way to end a Tanzania safari.',
@@ -753,7 +755,7 @@ PG['zanzibar'] = dict(name='Zanzibar', country='tanzania', img='zanzibar-stone-t
        ('Do I need to dress modestly?','In Stone Town and villages, yes: cover shoulders and knees. Swimwear is fine at beach resorts.')])
 
 PG['volcanoes'] = dict(name='Volcanoes National Park', country='rwanda', img='volcanoes-gorilla', short='Volcanoes',
-  title='Volcanoes National Park Gorilla Trekking Guide, Rwanda | Paulah Tours',
+  title='Volcanoes National Park Gorilla Trekking Guide, Rwanda | African Nature Trek Safaris',
   desc='Volcanoes National Park guide: mountain gorilla trekking, permits (US$1,500), golden monkeys, Dian Fossey\'s grave, Bisoke hike, best time, lodges and Rwanda itineraries.',
   h1='Volcanoes National Park, <em>home of the mountain gorilla</em>',
   lead='Five dormant volcanoes cloaked in bamboo and cloud forest, where habituated gorilla families are visited for one unforgettable hour a day.',
@@ -775,7 +777,7 @@ PG['volcanoes'] = dict(name='Volcanoes National Park', country='rwanda', img='vo
        ('Can I trek twice?','Yes, many guests trek on two days to see two different families. It doubles the permit cost but is a remarkable experience.')])
 
 PG['nyungwe'] = dict(name='Nyungwe Forest National Park', country='rwanda', img='nyungwe-waterfall', short='Nyungwe',
-  title='Nyungwe Forest National Park Guide: Chimpanzees & Canopy Walk | Paulah Tours',
+  title='Nyungwe Forest National Park Guide: Chimpanzees & Canopy Walk | African Nature Trek Safaris',
   desc='Nyungwe Forest guide: chimpanzee tracking, 13 primate species, the canopy walkway, waterfalls and birding in Rwanda\'s ancient rainforest. Best time, lodges and itineraries.',
   h1='Nyungwe, <em>Rwanda\'s ancient rainforest</em>',
   lead='One of the oldest montane rainforests in Africa, with chimpanzees, thirteen primate species and a walkway high in the canopy.',
@@ -797,7 +799,7 @@ PG['nyungwe'] = dict(name='Nyungwe Forest National Park', country='rwanda', img=
        ('Is the canopy walk scary?','The bridges move a little but are very secure. Most people enjoy it, even with a mild fear of heights.')])
 
 PG['akagera'] = dict(name='Akagera National Park', country='rwanda', img='akagera-zebra', short='Akagera',
-  title='Akagera National Park Safari Guide: Rwanda\'s Big Five | Paulah Tours',
+  title='Akagera National Park Safari Guide: Rwanda\'s Big Five | African Nature Trek Safaris',
   desc='Akagera National Park guide: Rwanda\'s Big Five savanna park, restored with lion and rhino reintroductions. Game drives, Lake Ihema boat trips, best time and lodges.',
   h1='Akagera, <em>Rwanda\'s Big Five savanna</em>',
   lead='Lakes, papyrus swamps and rolling savanna on the Tanzanian border, brought back to life with reintroduced lion and rhino.',
@@ -819,7 +821,7 @@ PG['akagera'] = dict(name='Akagera National Park', country='rwanda', img='akager
        ('How long should I stay?','One or two nights.')])
 
 PG['bwindi'] = dict(name='Bwindi Impenetrable National Park', country='uganda', img='bwindi-gorilla', short='Bwindi',
-  title='Bwindi Impenetrable National Park Gorilla Trekking Guide, Uganda | Paulah Tours',
+  title='Bwindi Impenetrable National Park Gorilla Trekking Guide, Uganda | African Nature Trek Safaris',
   desc='Bwindi gorilla trekking guide: four sectors, permits (US$800 in 2026), the habituation experience, Batwa culture, best time, lodges and Uganda gorilla itineraries.',
   h1='Bwindi, <em>the impenetrable forest</em>',
   lead='Steep, ancient rainforest that shelters roughly half of the world\'s mountain gorillas, and some of the most rewarding treks in Africa.',
@@ -841,7 +843,7 @@ PG['bwindi'] = dict(name='Bwindi Impenetrable National Park', country='uganda', 
        ('Rwanda or Uganda for gorillas?','Rwanda is quicker to reach; Uganda is less expensive and combines with chimpanzees and savanna parks.')])
 
 PG['kibale'] = dict(name='Kibale National Park', country='uganda', img='kibale-chimpanzees', short='Kibale',
-  title='Kibale National Park Chimpanzee Trekking Guide, Uganda | Paulah Tours',
+  title='Kibale National Park Chimpanzee Trekking Guide, Uganda | African Nature Trek Safaris',
   desc='Kibale chimpanzee trekking guide: permits (US$250 in 2026), the chimpanzee habituation experience, 13 primate species, Bigodi Wetland and crater lakes. Best time and lodges.',
   h1='Kibale, <em>the primate capital</em>',
   lead='Lush tropical forest with one of the highest densities of primates in Africa, and the best chimpanzee tracking in East Africa.',
@@ -863,7 +865,7 @@ PG['kibale'] = dict(name='Kibale National Park', country='uganda', img='kibale-c
        ('Can I see chimps elsewhere in Uganda?','Yes, in Kyambura Gorge and Budongo Forest, but Kibale has the highest success rate.')])
 
 PG['queen-elizabeth'] = dict(name='Queen Elizabeth National Park', country='uganda', img='queen-elizabeth-tree-lion', short='Queen Elizabeth',
-  title='Queen Elizabeth National Park Safari Guide: Tree-Climbing Lions & Kazinga Channel | Paulah Tours',
+  title='Queen Elizabeth National Park Safari Guide: Tree-Climbing Lions & Kazinga Channel | African Nature Trek Safaris',
   desc='Queen Elizabeth National Park guide: the Kazinga Channel boat cruise, Ishasha\'s tree-climbing lions, Kyambura Gorge chimps, crater lakes, best time and lodges.',
   h1='Queen Elizabeth, <em>Uganda\'s classic savanna</em>',
   lead='Savanna, crater lakes and the Kazinga Channel, with tree-climbing lions in the south and hippos by the hundred.',
@@ -885,7 +887,7 @@ PG['queen-elizabeth'] = dict(name='Queen Elizabeth National Park', country='ugan
        ('Can I see chimps here?','Yes, in Kyambura Gorge, though Kibale has better success rates.')])
 
 PG['murchison'] = dict(name='Murchison Falls National Park', country='uganda', img='murchison-falls', short='Murchison Falls',
-  title='Murchison Falls National Park Safari Guide, Uganda | Paulah Tours',
+  title='Murchison Falls National Park Safari Guide, Uganda | African Nature Trek Safaris',
   desc='Murchison Falls guide: the Nile forcing through a 7 m gorge, boat trips to the falls, the delta cruise for shoebill, game drives, Ziwa rhinos, best time and lodges.',
   h1='Murchison Falls, <em>where the Nile explodes</em>',
   lead='Uganda\'s largest park, where the Nile forces through a seven-metre gap and drops into a churning pool, with giraffe, elephant and lion on the savanna beyond.',
@@ -907,7 +909,7 @@ PG['murchison'] = dict(name='Murchison Falls National Park', country='uganda', i
        ('Is it worth combining with the gorillas?','Yes, but it is in the north while Bwindi is in the south, so allow at least ten days.')])
 
 PG['lake-mburo'] = dict(name='Lake Mburo National Park', country='uganda', img='lake-mburo-impala', short='Lake Mburo',
-  title='Lake Mburo National Park Guide: Walking, Riding & Boat Safaris | Paulah Tours',
+  title='Lake Mburo National Park Guide: Walking, Riding & Boat Safaris | African Nature Trek Safaris',
   desc='Lake Mburo guide: zebra, eland, impala and topi, walking and horseback safaris and boat trips, on the way from Kampala to Bwindi. Best time and lodges.',
   h1='Lake Mburo, <em>Uganda\'s compact gem</em>',
   lead='A small park of lakes, wetlands and acacia, with zebra and impala, walking and horseback safaris, and a perfect stop on the road to Bwindi.',
@@ -1040,17 +1042,17 @@ SERVICES = [('Private safaris','Your own vehicle and driver-guide, never shared 
             ('Tailor-made itineraries','Every route can change: add a night, swap a lodge, add the beach, Tanzania or a gorilla trek.'),
             ('Corporate and group travel','Team trips, incentives and family reunions, with group pricing up to eight guests a vehicle.'),
             ('Family safaris','Child pricing on every package and lodges that welcome children.'),
-            ('Beach and bush','We are based in Diani, so the coast is easy to add before or after the parks.'),
+            ('Beach and bush','The Kenya coast at Diani is easy to add before or after the parks.'),
             ('Food and drink','Full board on safari, with a taste of Kenyan cooking along the way.')]
 
-WHY = [('Local experts for over nine years','A Kenyan team that has run private safaris across Kenya and East Africa for more than nine years.'),
+WHY = [('Local experts','A Kenyan team that plans and runs private safaris across Kenya and East Africa.'),
        ('Clear, fair prices','Every itinerary shows a guide price per person, and your written quote lists exactly what is included. No hidden extras in the park fees.'),
        ('Planned around you','We design around your interests, budget and group, from a first safari to a family reunion.'),
        ('Affordable and comfortable stays','Lodges and tented camps chosen for location, food and value, from simple to special.'),
        ('Adventure when you want it','Hiking, rafting and kayaking can be added to any trip.'),
        ('Support 24/7','Someone from our team is reachable by phone or WhatsApp throughout your trip.')]
 
-FAQ_HOME = [('Where is Paulah Tours based?','Our office is in Diani on Kenya\'s south coast, open 8:00am to 5:00pm. We pick up from Diani, Mombasa and Nairobi, and plan trips across Kenya, Tanzania, Rwanda and Uganda.'),
+FAQ_HOME = [('Where is African Nature Trek Safaris based?',f'Our office is in {BASE}, open 8:00am to 5:00pm. We pick up from Nairobi, Mombasa and Diani, and plan trips across Kenya, Tanzania, Rwanda and Uganda.'),
             ('Are your prices per person?','Yes. Itinerary prices are guide prices per person sharing, in US dollars, for a private safari. The final price depends on season, group size and lodge choice, and we confirm it in a written quote.'),
             ('What is included in a safari?','Accommodation with full board on safari, a private vehicle and driver-guide, park and conservancy fees, activities as listed and transfers. International flights, visas, insurance, drinks and tips are extra.'),
             ('Do you offer child discounts?', CHILD),
@@ -1065,11 +1067,11 @@ def img(name, alt, cls='', eager=False, sizes='(max-width:760px) 100vw, 33vw'):
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, indent=1) + '</script>'
 
-ORG = {'@type': 'TravelAgency', '@id': SITE + '#organization', 'name': BRAND, 'alternateName': 'Paulah Tours',
-       'url': SITE, 'logo': SITE + 'images/og-paulah-tours.jpg', 'image': SITE + 'images/og-paulah-tours.jpg',
-       'description': 'Private and tailor-made safaris across Kenya, Tanzania, Rwanda and Uganda from a Diani-based Kenyan team with over nine years of experience.',
+ORG = {'@type': 'TravelAgency', '@id': SITE + '#organization', 'name': BRAND, 'alternateName': 'African Nature Trek',
+       'url': SITE, 'logo': SITE + 'images/og-african-nature-trek.jpg', 'image': SITE + 'images/og-african-nature-trek.jpg',
+       'description': 'Private and tailor-made safaris across Kenya, Tanzania, Rwanda and Uganda from a Kenyan team.',
        'telephone': PHONE_RAW, 'email': EMAIL, 'priceRange': '$$',
-       'address': {'@type': 'PostalAddress', 'addressLocality': 'Diani', 'addressRegion': 'Kwale County', 'addressCountry': 'KE'},
+       'address': {'@type': 'PostalAddress', 'addressLocality': BASE, 'addressCountry': 'KE'},
        'openingHoursSpecification': {'@type': 'OpeningHoursSpecification', 'opens': '08:00', 'closes': '17:00',
            'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']},
        'areaServed': [{'@type': 'Country', 'name': c['name']} for c in COUNTRIES.values()],
@@ -1103,9 +1105,9 @@ def header(cur):
         else:
             links += f'<a href="{href}"{" aria-current=page" if cur == href else ""}>{label}</a>'
     return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s">Diani, Kenya · Open 8:00am to 5:00pm · 24/7 support on safari</span></div></div>
+<div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s">{BASE}{', Kenya' if BASE != 'Kenya' else ''} · Open 8:00am to 5:00pm · 24/7 support on safari</span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html" aria-label="{BRAND} home"><b>Paulah <i>Tours</i></b><small>Kenya · East Africa safaris</small></a>
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
 <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Plan my safari</a></nav>
 </div></header>'''
@@ -1117,21 +1119,21 @@ def footer():
     tr = ''.join(f'<li><a href="{t["id"]}.html">{e(t["title"])}</a></li>' for t in TRIPS[:5])
     soc = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL.items())
     return f'''<footer class="site-foot"><div class="wrap grid">
-<div><a class="logo" href="index.html"><b>Paulah <i>Tours</i></b><small>Kenya · East Africa safaris</small></a>
-<p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team with over nine years of experience.</p>
-<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p></div>
+<div><a class="logo" href="index.html"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team.</p>
+{f'<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p>' if NEWS else ''}</div>
 <div><h2>Destinations</h2><ul>{dest}<li><a href="when-to-go.html">When to go</a></li></ul></div>
 <div><h2>Itineraries</h2><ul>{tr}<li><a href="itineraries.html">All itineraries</a></li><li><a href="experiences.html">Experiences</a></li></ul></div>
 <div><h2>Contact</h2><ul><li>Diani, Kenya</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li></ul><h2 class="mt">Follow</h2><ul>{soc}</ul></div>
-</div><div class="wrap base"><span>© 2026 Paulah Tours | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
+</div><div class="wrap base"><span>© 2026 African Nature Trek Safaris | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
 <a class="wa" href="{WA}" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-ico">{WA_SVG}</span><span class="wa-txt">Chat with us</span></a>
 <script src="js/main.js" defer></script>'''
 
-def page(fname, title, desc, body, cur='', graph=(), og_img='og-paulah-tours.jpg', preload=None):
+def page(fname, title, desc, body, cur='', graph=(), og_img='og-african-nature-trek.jpg', preload=None):
     url = SITE + ('' if fname == 'index.html' else fname)
     graph = [ORG, {'@type': 'WebSite', '@id': SITE + '#website', 'url': SITE, 'name': BRAND, 'publisher': {'@id': SITE + '#organization'}}] + list(graph)
     pre = f'<link rel="preload" as="image" href="images/{preload}.webp" fetchpriority="high">' if preload else ''
-    search = 'A premium multi-page safari website for Paulah Tours Kenya, a Diani-based tour operator, covering Kenya, Tanzania, Rwanda and Uganda. Visitors browse destinations, detailed day-by-day itineraries, in-depth park guides, a travel-by-month guide, safari cost and planning guides and an enquiry form. Photo-led editorial look in earth brown, sand and red-earth accents, like a luxury safari travel agency site.'
+    search = 'A premium multi-page safari website for African Nature Trek Safaris, a Kenyan tour operator, covering Kenya, Tanzania, Rwanda and Uganda. Visitors browse destinations, detailed day-by-day itineraries, in-depth park guides, a travel-by-month guide, safari cost and planning guides and an enquiry form. Photo-led editorial look in earth brown, sand and red-earth accents, like a luxury safari travel agency site.'
     html_ = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1151,7 +1153,6 @@ def page(fname, title, desc, body, cur='', graph=(), og_img='og-paulah-tours.jpg
 <meta property="og:image" content="{SITE}images/{og_img}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@PaulahTours">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE}images/{og_img}">
@@ -1223,7 +1224,7 @@ def home():
 <section class="hero">{img('hero-mara-crossing', 'Wildebeest crossing the Mara River during the Great Migration', eager=True)}<div class="wrap">
 <span class="eyebrow">Kenya · Tanzania · Rwanda · Uganda</span>
 <h1>Private safaris in Kenya, Tanzania, Rwanda <em>&amp; Uganda</em></h1>
-<p class="lead">Tailor-made by a Kenyan team based in Diani. Big cats in the Maasai Mara, elephants under Kilimanjaro, gorillas in the mist, and the beach at the end.</p>
+<p class="lead">Tailor-made by a Kenyan team. Big cats in the Maasai Mara, elephants under Kilimanjaro, gorillas in the mist, and the beach at the end.</p>
 <div class="cta"><a class="btn clay" href="contact.html">Plan my safari</a><a class="btn ghost" href="itineraries.html">Explore itineraries</a></div></div></section>
 <div class="wrap finder"><form id="finder" aria-label="Find a safari">
 <label for="f-dest">Destination<select id="f-dest"><option value="all">All of East Africa</option>{"".join(f'<option value="{k}">{c["name"]}</option>' for k,c in COUNTRIES.items())}</select></label>
@@ -1232,7 +1233,7 @@ def home():
 <button class="btn clay" type="submit">Find itineraries</button></form></div>
 
 <section class="wrap trust" aria-label="Why travellers choose us">
-<div><b><span data-count="9">9</span>+ years</b><span>planning safaris in Kenya and East Africa</span></div>
+<div><b><span data-count="4">4</span> countries</b><span>Kenya, Tanzania, Rwanda and Uganda</span></div>
 <div><b><span data-count="100">100</span>% private</b><span>your own vehicle and driver-guide</span></div>
 <div><b><span data-count="{len(TRIPS)}">{len(TRIPS)}</span> itineraries</b><span>across four countries, every one tailor-made</span></div>
 <div><b><span data-count="{len(PG)}">{len(PG)}</span> park guides</b><span>in-depth guides to East Africa's best parks</span></div>
@@ -1268,23 +1269,17 @@ def home():
 <p class="mt"><a class="link" href="when-to-go.html">Read the full when-to-go guide</a></p></div></section>
 
 <section class="band" aria-labelledby="svc-h"><div class="wrap split">
-<div><span class="eyebrow">How we travel</span><h2 id="svc-h">Private, custom and <em>tailor-made</em></h2><p class="lead">Every Paulah Tours safari is built around your goals and the type of group you are, whether a couple, a family or a company team.</p><div class="svc mt">{svc}</div></div>
+<div><span class="eyebrow">How we travel</span><h2 id="svc-h">Private, custom and <em>tailor-made</em></h2><p class="lead">Every African Nature Trek Safaris safari is built around your goals and the type of group you are, whether a couple, a family or a company team.</p><div class="svc mt">{svc}</div></div>
 <figure>{img('tanzania-game-drive', 'Safari vehicle parked beneath an acacia tree')}</figure></div></section>
 
 <section class="band" aria-labelledby="note-h"><div class="wrap note-from rv">
-<span class="eyebrow" style="justify-content:center">A note from Diani</span><h2 id="note-h" class="sr" style="position:absolute;left:-9999px">A note from our team</h2>
-<p>Our office is in Diani, on Kenya\'s south coast. We plan every trip ourselves: the route, the lodges and the guide who meets you at the airport. When you message us on WhatsApp, you reach the same people who look after you on the road.</p>
-<div class="sign">Karibu, and see you on safari<small>The Paulah Tours team</small></div></div></section>
+<span class="eyebrow" style="justify-content:center">A note from our team</span><h2 id="note-h" class="sr" style="position:absolute;left:-9999px">A note from our team</h2>
+<p>We plan every trip ourselves: the route, the lodges and the guide who meets you at the airport. When you message us on WhatsApp, you reach the same people who look after you on the road.</p>
+<div class="sign">Karibu, and see you on safari<small>The African Nature Trek Safaris team</small></div></div></section>
 
-<section class="band earth" aria-labelledby="rev-h"><div class="wrap">
-<span class="eyebrow">What guests say</span><h2 id="rev-h" class="sr" style="position:absolute;left:-9999px">Guest reviews</h2>
-<figure class="quote"><blockquote>“Excellent. Our best tour operator yet.”</blockquote><figcaption>A guest review published on paulahtourskenya.com</figcaption></figure>
-<div class="reviewers" aria-label="Guests who have reviewed us"><span>Carola Gutle, photographer</span><span>Anette</span><span>Holger</span><span>Brian</span></div>
-<p class="mt" style="max-width:60ch">Guests describe safe, well-paced trips that suit first-time visitors to Africa, with good food and a wish to come back.</p>
-</div></section>
 
 <section class="band sand" aria-labelledby="why-h"><div class="wrap">
-<div class="head"><div><span class="eyebrow">Why Paulah Tours</span><h2 id="why-h">Kenyan know-how, honest prices</h2></div></div>
+<div class="head"><div><span class="eyebrow">Why African Nature Trek Safaris</span><h2 id="why-h">Kenyan know-how, honest prices</h2></div></div>
 <div class="why">{why}</div></div></section>
 
 <section class="band" aria-labelledby="gd-h"><div class="wrap">
@@ -1295,8 +1290,8 @@ def home():
 <div><span class="eyebrow">Questions</span><h2 id="faq-h">Before you book</h2><p class="lead">Anything else, ask us on WhatsApp at {PHONE}.</p></div>
 {faq_html(FAQ_HOME)}</div></section>
 {cta_band()}'''
-    page('index.html', 'Kenya Safari Tours & East Africa Safaris | Paulah Tours Kenya',
-         'Private, tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda from a Diani-based team with 9+ years of experience. Maasai Mara, Amboseli, Tsavo and gorilla trekking. Gorilla trekking, the Great Migration and Diani beach.',
+    page('index.html', 'Kenya Safari Tours & East Africa Safaris | African Nature Trek Safaris',
+         'Private, tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda from a Kenyan safari team. Maasai Mara, Amboseli, Tsavo and gorilla trekking. Gorilla trekking, the Great Migration and Diani beach.',
          body, cur='index.html', preload='hero-mara-crossing',
          graph=[{'@type': 'ItemList', 'name': 'Safari itineraries', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + t['id'] + '.html', 'name': t['title']} for i, t in enumerate(TRIPS)]}, faq_ld(FAQ_HOME)])
 
@@ -1368,7 +1363,7 @@ def trip(t):
 <div class="trip-grid">{"".join(trip_card(x) for x in related)}</div></div></section>
 {cta_band(h2='Make this journey yours', lead='Add nights, change lodges, add the beach or another country. Tell us what you have in mind.')}'''
     desc = f'{t["days"]}-day {t["style"].lower()} safari in {cname(t)}: ' + ' → '.join(t['route']) + f'. Private, tailor-made, from ${t["price"]:,} per person.'
-    page(t['id'] + '.html', f'{t["title"]}: {t["days"]}-Day {cname(t)} Safari | Paulah Tours', desc, body, cur='itineraries.html', preload=t['img'],
+    page(t['id'] + '.html', f'{t["title"]}: {t["days"]}-Day {cname(t)} Safari | African Nature Trek Safaris', desc, body, cur='itineraries.html', preload=t['img'],
          graph=[crumbs_ld([('Home', ''), ('Itineraries', 'itineraries.html'), (t['title'], t['id'] + '.html')]), trip_ld(t)])
 
 def itineraries():
@@ -1385,7 +1380,7 @@ def itineraries():
 <div class="trip-grid" id="trip-list">{"".join(trip_card(t, "h2") for t in TRIPS)}</div>
 <p class="note mt">Prices are guide prices per person sharing, for a private safari. They vary with season, group size and lodge choice.</p></div></section>
 {cta_band(h2='Not finding your perfect journey?', lead='Every itinerary we show is just a starting point. We design fully custom safaris around your dates, interests, budget and travel style.')}'''
-    page('itineraries.html', 'Safari Itineraries: Kenya, Tanzania, Uganda & Rwanda | Paulah Tours Kenya',
+    page('itineraries.html', 'Safari Itineraries: Kenya, Tanzania, Uganda & Rwanda | African Nature Trek Safaris',
          'Ten tailor-made safari itineraries in Kenya, Tanzania, Uganda and Rwanda: classic Kenya, the Serengeti migration, gorilla trekking, family safaris, honeymoons and bush and beach.',
          body, cur='itineraries.html', preload='savanna-storks',
          graph=[crumbs_ld([('Home', ''), ('Itineraries', 'itineraries.html')]), {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'item': trip_ld(t)} for n, t in enumerate(TRIPS)]}])
@@ -1395,15 +1390,15 @@ def experiences():
     body = hero('game-drive', 'Open safari vehicle parked under trees', 'Safari experiences', 'Experiences <em>beyond the game drive</em>',
                 'Track gorillas through misty forest, float over the Mara at dawn, glide past hippos on the Nile or walk with a Maasai guide. Mix and match them into any itinerary.',
                 crumbs=[('Home', 'index.html'), ('Experiences', None)], short=True)
-    body += f'''<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Ways to explore</span><h2>Choose your experiences</h2></div><p class="lead">Every experience below can be added to a Paulah Tours itinerary.</p></div>
+    body += f'''<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Ways to explore</span><h2>Choose your experiences</h2></div><p class="lead">Every experience below can be added to a African Nature Trek Safaris itinerary.</p></div>
 <div class="parks">{cards}</div></div></section>
 <section class="band earth"><div class="wrap split"><div><span class="eyebrow">Featured experience</span><h2>Gorilla trekking</h2>
 <p class="lead">Few hours compare to the one you spend with a mountain gorilla family. Rangers lead small groups of up to eight through the forests of Bwindi in Uganda or Volcanoes in Rwanda.</p>
 <p>We secure permits months in advance, book lodges near your trailhead and arrange porters. Gorilla trekking is open to ages 15 and over. Permits cost US$1,500 in Rwanda and US$800 in Uganda (2026).</p>
 <p><a class="btn clay" href="uganda-gorillas-chimpanzees-safari.html">See a gorilla itinerary</a></p></div><figure>{img('gorilla-trekking', 'Mountain gorilla among forest leaves')}</figure></div></section>
-<section class="band sand"><div class="wrap"><div class="head"><div><span class="eyebrow">Why Paulah Tours</span><h2>Experiences, arranged properly</h2></div></div><div class="why">{"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in WHY[:3])}</div></div></section>
+<section class="band sand"><div class="wrap"><div class="head"><div><span class="eyebrow">Why African Nature Trek Safaris</span><h2>Experiences, arranged properly</h2></div></div><div class="why">{"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in WHY[:3])}</div></div></section>
 {cta_band(h2='Build your experience list', lead='Tell us what you would love to do and we will build the route around it.')}'''
-    page('experiences.html', 'Safari Experiences in East Africa: Gorillas, Balloons, Game Drives | Paulah Tours',
+    page('experiences.html', 'Safari Experiences in East Africa: Gorillas, Balloons, Game Drives | African Nature Trek Safaris',
          'Gorilla and chimpanzee trekking, hot-air balloon safaris, game drives, boat safaris, walking and Maasai cultural visits in Kenya, Tanzania, Uganda and Rwanda.',
          body, cur='experiences.html', preload='game-drive', graph=[crumbs_ld([('Home', ''), ('Experiences', 'experiences.html')])])
 
@@ -1422,14 +1417,14 @@ def when():
 {months_rows(COUNTRIES)}<div class="notes">{"".join(f"<article><h3>{e(a)}</h3><p>{e(b)}</p></article>" for a, b in notes)}</div></div></section>
 <section class="band sand"><div class="wrap split" style="align-items:start"><div><span class="eyebrow">Questions</span><h2>Timing your trip</h2></div>{faq_html(faq)}</div></section>
 {cta_band()}'''
-    page('when-to-go.html', 'Best Time for a Safari in Kenya, Tanzania, Rwanda & Uganda | Paulah Tours',
+    page('when-to-go.html', 'Best Time for a Safari in Kenya, Tanzania, Rwanda & Uganda | African Nature Trek Safaris',
          'Month-by-month guide to the best time to visit Kenya, Tanzania, Rwanda and Uganda: Great Migration timing, dry and rainy seasons, and the best months for gorilla trekking.',
          body, cur='when-to-go.html', preload='tanzania-hero', graph=[crumbs_ld([('Home', ''), ('When to go', 'when-to-go.html')]), faq_ld(faq)])
 
 def about():
     why = ''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in WHY)
     body = hero('kenya-red-road', 'Red earth road through Tsavo East National Park', 'About us', 'A Kenyan safari company, <em>built on local knowledge</em>',
-                'Paulah Tours has planned private, custom and tailor-made safaris across Kenya and East Africa for over nine years, from our base in Diani on the south coast.',
+                f'African Nature Trek Safaris plans private, custom and tailor-made safaris across Kenya and East Africa from our base in {BASE}.',
                 crumbs=[('Home', 'index.html'), ('About', None)], short=True)
     body += f'''<section class="band"><div class="wrap split"><div class="prose"><span class="eyebrow">Our story</span><h2>Safaris designed around you</h2>
 <p class="lead">We are local experts who know Kenya\'s parks, lodges and roads first-hand, and we use that knowledge to design each safari around a traveller\'s goals and the type of group they are.</p>
@@ -1438,8 +1433,8 @@ def about():
 <figure>{img('amboseli-elephants', 'Elephant mother and calf in Amboseli National Park')}</figure></div></section>
 <section class="band sand"><div class="wrap"><div class="head"><div><span class="eyebrow">What we stand for</span><h2>Why travel with us</h2></div></div><div class="why">{why}</div></div></section>
 {cta_band()}'''
-    page('about.html', 'About Paulah Tours Kenya | Local Safari Experts in Diani, Kenya',
-         'Paulah Tours is a Diani-based Kenyan safari company with over nine years of experience planning private and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda.',
+    page('about.html', f'About African Nature Trek Safaris | Local Safari Experts in {BASE}',
+         'African Nature Trek Safaris is a Kenyan safari company planning private and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda.',
          body, cur='about.html', preload='kenya-red-road', graph=[crumbs_ld([('Home', ''), ('About', 'about.html')])])
 
 def contact():
@@ -1471,12 +1466,12 @@ def contact():
 <aside><div class="contact-card"><h2 style="font-size:1.5rem">Talk to us</h2><dl>
 <dt>Phone and WhatsApp</dt><dd><a href="tel:{PHONE_RAW}">{PHONE}</a></dd>
 <dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-<dt>Office</dt><dd>Diani, Kenya</dd>
+<dt>Office</dt><dd>{BASE}{', Kenya' if BASE != 'Kenya' else ''}</dd>
 <dt>Hours</dt><dd>8:00am to 5:00pm, with 24/7 support for guests on safari</dd>
 <dt>Social</dt><dd>{" · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOCIAL.items())}</dd></dl></div>
 <div class="faq mt">{"".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ_HOME[1:4])}</div></aside></div></section>'''
-    page('contact.html', 'Contact Paulah Tours Kenya | Plan Your Safari',
-         'Plan a private safari in Kenya, Tanzania, Rwanda or Uganda. Call or WhatsApp +254 707 131 299, email info@paulahtourskenya.com, or send an enquiry. Office in Diani, Kenya.',
+    page('contact.html', 'Contact African Nature Trek Safaris | Plan Your Safari',
+         f'Plan a private safari in Kenya, Tanzania, Rwanda or Uganda. Call or WhatsApp {PHONE}, email {EMAIL}, or send an enquiry. Office in {BASE}.',
          body, cur='contact.html', preload='safari-camp',
          graph=[crumbs_ld([('Home', ''), ('Contact', 'contact.html')]), {'@type': 'ContactPage', 'url': SITE + 'contact.html', 'about': {'@id': SITE + '#organization'}}])
 
@@ -1492,13 +1487,13 @@ def credits():
     body = f'''<section class="band"><div class="wrap prose" style="max-width:none"><span class="eyebrow">Photo credits</span><h1 style="font-size:clamp(2rem,1.5rem + 2vw,3rem)">Photography</h1>
 <p class="lead">Photos on this site are licensed under Creative Commons Attribution 2.0. Thank you to the photographers below.</p>
 <div class="scroll"><table class="ptable"><tr><th>File</th><th style="text-align:left">Photographer</th><th style="text-align:left">Title</th><th style="text-align:left">Source</th></tr>{trs}</table></div></div></section>'''
-    page('credits.html', 'Photo Credits | Paulah Tours Kenya', 'Photography credits for the Paulah Tours Kenya website.', body)
+    page('credits.html', 'Photo Credits | African Nature Trek Safaris', 'Photography credits for the African Nature Trek Safaris website.', body)
 
 def not_found():
     body = hero('kenya-red-road', 'Red earth road through Tsavo East National Park', 'Page not found', 'This track <em>goes nowhere</em>',
                 'The page you were looking for has moved. Try our itineraries or destinations instead.',
                 cta='<div class="cta"><a class="btn clay" href="itineraries.html">View itineraries</a><a class="btn ghost" href="index.html">Home</a></div>', short=True)
-    page('404.html', 'Page not found | Paulah Tours Kenya', 'This page could not be found.', body)
+    page('404.html', 'Page not found | African Nature Trek Safaris', 'This page could not be found.', body)
     SITEMAP.pop()
 
 
@@ -1529,9 +1524,9 @@ def header(cur):
         else:
             links += f'<a href="{href}"{" aria-current=page" if cur == href else ""}>{label}</a>'
     return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
-<div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s">Diani, Kenya · Open 8:00am to 5:00pm · 24/7 support on safari</span></div></div>
+<div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s">{BASE}{', Kenya' if BASE != 'Kenya' else ''} · Open 8:00am to 5:00pm · 24/7 support on safari</span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html" aria-label="{BRAND} home"><b>Paulah <i>Tours</i></b><small>Kenya · East Africa safaris</small></a>
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
 <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Plan my safari</a></nav>
 </div></header>'''
@@ -1544,14 +1539,14 @@ def footer():
     soc = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL.items())
     return f'''<section class="talk" aria-labelledby="talk-h"><div class="wrap"><h2 id="talk-h">Talk to a <em>safari planner</em></h2><div><small>Call or WhatsApp</small><a href="tel:{PHONE_RAW}">{PHONE}</a></div><div><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></div><a class="btn clay" href="contact.html">Send an enquiry</a></div></section>
 <footer class="site-foot"><div class="wrap grid g5">
-<div><a class="logo" href="index.html"><b>Paulah <i>Tours</i></b><small>Kenya · East Africa safaris</small></a>
-<p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team with over nine years of experience.</p>
-<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p></div>
+<div><a class="logo" href="index.html"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team.</p>
+{f'<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p>' if NEWS else ''}</div>
 <div><h2>Destinations</h2><ul>{dest}{pk}<li><a href="park-guides.html">All park guides</a></li></ul></div>
 <div><h2>Itineraries</h2><ul>{tr}<li><a href="itineraries.html">All itineraries</a></li><li><a href="experiences.html">Experiences</a></li></ul></div>
 <div><h2>Guides</h2><ul>{gd}</ul></div>
 <div><h2>Contact</h2><ul><li>Diani, Kenya</li><li><a href="tel:{PHONE_RAW}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener">WhatsApp us</a></li><li><a href="contact.html">Enquiry form</a></li></ul><h2 class="mt">Follow</h2><ul>{soc}</ul></div>
-</div><div class="wrap base"><span>© 2026 Paulah Tours | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
+</div><div class="wrap base"><span>© 2026 African Nature Trek Safaris | All rights reserved</span><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="credits.html">Photo credits</a> · <a href="sitemap.xml">Sitemap</a></span></div></footer>
 <a class="wa" href="{WA}" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="wa-ico">{WA_SVG}</span><span class="wa-txt">Chat with us</span></a>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
 <script src="js/main.js" defer></script>'''
@@ -1619,7 +1614,7 @@ def park_index():
                 f'In-depth guides to {len(PG)} parks, reserves and islands across Kenya, Tanzania, Rwanda and Uganda: why go, the best months, where to stay and how to get there.',
                 crumbs=[('Home', 'index.html'), ('Park guides', None)], short=True)
     body += f'<section class="band"><div class="wrap">{groups}</div></section>{cta_band()}'
-    page('park-guides.html', 'Safari Park Guides: Maasai Mara, Serengeti, Bwindi & More | Paulah Tours',
+    page('park-guides.html', 'Safari Park Guides: Maasai Mara, Serengeti, Bwindi & More | African Nature Trek Safaris',
          'Guides to 18 safari parks in Kenya, Tanzania, Rwanda and Uganda: Maasai Mara, Amboseli, Serengeti, Ngorongoro, Volcanoes, Bwindi, Kibale and more. When to go and where to stay.',
          body, cur='park-guides.html', preload='serengeti-migration',
          graph=[crumbs_ld([('Home', ''), ('Park guides', 'park-guides.html')]), {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + k + '.html', 'name': PG[k]['name']} for i, k in enumerate(PG)]}])
@@ -1720,7 +1715,7 @@ def trip(t):
     desc = f'{t["days"]}-day {t["style"].lower()} safari in {cname(t)}: ' + ' → '.join(t['route']) + f'. Day-by-day itinerary, lodges and meals. Private, tailor-made, from ${t["price"]:,} per person.'
     tl = trip_ld(t)
     tl['itinerary'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'TouristAttraction', 'name': f'Day {i + 1}: {x[0]}', 'description': x[1]}} for i, x in enumerate(d['days'])]}
-    page(t['id'] + '.html', f'{t["title"]}: {t["days"]}-Day {cname(t)} Safari | Paulah Tours', desc, body, cur='itineraries.html', preload=t['img'],
+    page(t['id'] + '.html', f'{t["title"]}: {t["days"]}-Day {cname(t)} Safari | African Nature Trek Safaris', desc, body, cur='itineraries.html', preload=t['img'],
          graph=[crumbs_ld([('Home', ''), ('Itineraries', 'itineraries.html'), (t['title'], t['id'] + '.html')]), tl, faq_ld(faq)])
 
 def month_panels():
@@ -1758,7 +1753,7 @@ def when():
 {months_rows(COUNTRIES)}<div class="notes">{"".join(f"<article class='rv'><h3>{e(a)}</h3><p>{e(b)}</p></article>" for a, b in notes)}</div></div></section>
 <section class="band"><div class="wrap split" style="align-items:start"><div><span class="eyebrow">Questions</span><h2>Timing your trip</h2></div>{faq_html(faq)}</div></section>
 {cta_band()}'''
-    page('when-to-go.html', 'Best Time for a Safari in East Africa: Month-by-Month Guide | Paulah Tours',
+    page('when-to-go.html', 'Best Time for a Safari in East Africa: Month-by-Month Guide | African Nature Trek Safaris',
          'Month-by-month safari guide for Kenya, Tanzania, Rwanda and Uganda: where to go each month, Great Migration timing, dry and rainy seasons and the best months for gorilla trekking.',
          body, cur='when-to-go.html', preload='tanzania-hero', graph=[crumbs_ld([('Home', ''), ('When to go', 'when-to-go.html')]), faq_ld(faq)])
 
@@ -1772,12 +1767,12 @@ def cost_page():
     body += f'''<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Budget levels</span><h2>Typical prices per person per day</h2></div><p class="lead">Rough guides for a private safari with two people sharing, including lodges, meals, park fees, vehicle and guide.</p></div>
 <div class="tiers">{tiers}</div></div></section>
 <section class="band sand"><div class="wrap"><div class="head"><div><span class="eyebrow">Where the money goes</span><h2>What makes up the price</h2></div></div><div class="svc">{parts}</div></div></section>
-<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Our prices</span><h2>Paulah Tours itineraries compared</h2></div><p class="lead">Guide prices per person sharing for a private trip.</p></div>
+<section class="band"><div class="wrap"><div class="head"><div><span class="eyebrow">Our prices</span><h2>African Nature Trek Safaris itineraries compared</h2></div><p class="lead">Guide prices per person sharing for a private trip.</p></div>
 <div class="tbl-wrap"><table class="season"><thead><tr><th scope="col">Itinerary</th><th scope="col">Length</th><th scope="col">Countries</th><th scope="col">From</th><th scope="col">Per day</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section class="band earth"><div class="wrap split" style="align-items:start"><div><span class="eyebrow">Spend less</span><h2>Ways to save</h2></div><ul class="ticks light">{"".join(f"<li>{e(x)}</li>" for x in COST["save"])}</ul></div></section>
 <section class="band"><div class="wrap split" style="align-items:start"><div><span class="eyebrow">Questions</span><h2>Safari cost FAQs</h2></div>{faq_html(COST["faq"])}</div></section>
 {cta_band(h2='Get a clear, written price', lead='Tell us your dates, group and wish list, and we reply with an itinerary and an exact price.')}'''
-    page('safari-cost.html', 'How Much Does a Safari Cost in East Africa? 2026 Guide | Paulah Tours',
+    page('safari-cost.html', 'How Much Does a Safari Cost in East Africa? 2026 Guide | African Nature Trek Safaris',
          'Safari costs in Kenya, Tanzania, Rwanda and Uganda explained: 2026 park fees, gorilla and chimpanzee permits, lodge levels, flights and price per day, with ways to save.',
          body, cur='safari-cost.html', preload='safari-camp', graph=[crumbs_ld([('Home', ''), ('Safari costs', 'safari-cost.html')]), faq_ld(COST['faq'])])
 
@@ -1792,7 +1787,7 @@ def guide_page():
 <div class="svc"><div><h3><a href="when-to-go.html">When to go</a></h3><p>Where to go each month, and where the migration is.</p></div><div><h3><a href="safari-cost.html">Safari costs</a></h3><p>Park fees, permits, lodges and budgets explained.</p></div><div><h3><a href="park-guides.html">Park guides</a></h3><p>Eighteen parks and reserves in depth.</p></div><div><h3><a href="experiences.html">Experiences</a></h3><p>Gorillas, balloons, walks and boat safaris.</p></div></div></div></section>
 <section class="band"><div class="wrap split" style="align-items:start"><div><span class="eyebrow">Questions</span><h2>Safari FAQs</h2></div>{faq_html(GUIDE_FAQ)}</div></section>
 {cta_band()}'''
-    page('safari-guide.html', 'Safari 101: How to Plan an East Africa Safari (Packing, Visas, Tipping) | Paulah Tours',
+    page('safari-guide.html', 'Safari 101: How to Plan an East Africa Safari (Packing, Visas, Tipping) | African Nature Trek Safaris',
          'Practical safari planning guide: choosing a safari, vehicles, a typical day, what to pack, health, visas, tipping, safety, photography and travelling with children in East Africa.',
          body, cur='safari-guide.html', preload='game-drive', graph=[crumbs_ld([('Home', ''), ('Safari 101', 'safari-guide.html')]), faq_ld(GUIDE_FAQ)])
 

@@ -830,3 +830,7 @@ h1 em,h2 em{color:var(--clay)}
 .site-foot .link,.band.earth .link,.cta-band .link{color:#d9d49e;border-bottom-color:rgba(217,212,158,.5)}
 .trip .foot div small:first-child{margin-right:.3em}
 .form-panel input,.form-panel select{color-scheme:dark}
+/* v9: longer brand name, African Nature Trek Safaris */
+.logo b{white-space:nowrap}
+@media (max-width:640px){.logo b{font-size:1.2rem}.logo small{font-size:.58rem;letter-spacing:.14em}}
+@media (max-width:360px){.logo b{font-size:1.05rem}}

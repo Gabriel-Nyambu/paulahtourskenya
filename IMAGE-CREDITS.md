@@ -1,6 +1,6 @@
 # Image credits
 
-All photographs in `images/` are Flickr photos licensed under [Creative Commons Attribution 2.0 (CC BY 2.0)](https://creativecommons.org/licenses/by/2.0/). They were resized and compressed to WebP. CC BY requires crediting the photographer: keep this page published (it is linked from the footer as credits.html). Replace them with Paulah Tours' own guest and guide photos whenever possible.
+All photographs in `images/` are Flickr photos licensed under [Creative Commons Attribution 2.0 (CC BY 2.0)](https://creativecommons.org/licenses/by/2.0/). They were resized and compressed to WebP. CC BY requires crediting the photographer: keep this page published (it is linked from the footer as credits.html). Replace them with African Nature Trek Safaris' own guest and guide photos whenever possible.
 
 | File | Photographer | Original title | Source |
 |---|---|---|---|
@@ -47,4 +47,4 @@ All photographs in `images/` are Flickr photos licensed under [Creative Commons 
 | `wildebeest-herd.webp` | [Yoni  Lerner](https://www.flickr.com/people/yeho/) | serengeti, the great immigration | [Flickr](https://www.flickr.com/photos/yeho/8101985489) |
 | `safari-camp.webp` | [Paul Mannix](https://www.flickr.com/people/paulmannix/) | Our tents, Selenkay Conservancy, Kenya | [Flickr](https://www.flickr.com/photos/paulmannix/398870111) |
 | `savanna-storks.webp` | [Güldem Üstün](https://www.flickr.com/people/guldem/) | Kenya (Masai Mara) Tiny acacia is not alone | [Flickr](https://www.flickr.com/photos/guldem/20600240579) |
-| `og-paulah-tours.jpg` | (crop of hero-mara-crossing) | | |
+| `og-african-nature-trek.jpg` | (crop of hero-mara-crossing) | | |
