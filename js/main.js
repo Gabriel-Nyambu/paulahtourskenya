@@ -266,3 +266,34 @@
     } catch (err) { /* keep the server-rendered month */ }
   }
 }
+
+// v18: hero slider with thumbnails, and floating header that sticks after scrolling
+(() => {
+  const s = document.querySelector('.hero.slider');
+  if (s) {
+    const data = JSON.parse(s.dataset.slides), im = s.querySelector('.slide-img'), link = s.querySelector('[data-slide-link]');
+    const ths = [...s.querySelectorAll('.th')];
+    let i = 0, timer;
+    const show = n => {
+      i = (n + data.length) % data.length;
+      s.classList.add('fading');
+      setTimeout(() => {
+        im.src = 'images/' + data[i][1] + '.webp'; im.removeAttribute('srcset'); im.alt = data[i][2];
+        link.textContent = data[i][0]; link.href = data[i][3];
+        s.classList.remove('fading');
+      }, 280);
+      ths.forEach((t, k) => { t.classList.toggle('on', k === i); t.toggleAttribute('aria-current', k === i); });
+    };
+    const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), 6000); };
+    ths.forEach(t => t.addEventListener('click', () => { show(+t.dataset.i); auto(); }));
+    s.querySelectorAll('.arr').forEach(b => b.addEventListener('click', () => { show(i + +b.dataset.dir); auto(); }));
+    auto();
+  }
+  const head = document.querySelector('.site-head'), tb = document.querySelector('.topbar');
+  if (head && tb) {
+    document.documentElement.style.setProperty('--tb', tb.offsetHeight + 'px');
+    const mq = matchMedia('(min-width: 981px)');
+    const onScroll = () => head.classList.toggle('stuck', mq.matches && scrollY > 220);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+})();

@@ -1107,7 +1107,7 @@ def header(cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s">{BASE}{', Kenya' if BASE != 'Kenya' else ''} · Open 8:00am to 5:00pm · 24/7 support on safari</span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>East & Southern Africa</small></a>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
 <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Plan my safari</a>
 <div class="nav-extra"><span>Talk to a safari planner</span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="{WA}" rel="noopener">Chat on WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a></div></nav>
@@ -1120,7 +1120,7 @@ def footer():
     tr = ''.join(f'<li><a href="{t["id"]}.html">{e(t["title"])}</a></li>' for t in TRIPS[:5])
     soc = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL.items())
     return f'''<footer class="site-foot"><div class="wrap grid">
-<div><a class="logo" href="index.html"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<div><a class="logo" href="index.html"><b>African Nature Trek <i>Safaris</i></b><small>East & Southern Africa</small></a>
 <p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team.</p>
 {f'<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p>' if NEWS else ''}</div>
 <div><h2>Destinations</h2><ul>{dest}<li><a href="when-to-go.html">When to go</a></li></ul></div>
@@ -1159,7 +1159,7 @@ def page(fname, title, desc, body, cur='', graph=(), og_img='og-african-nature-t
 <meta name="twitter:image" content="{SITE}images/{og_img}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Serif+TC:wght@500..700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 {pre}
 {ld({"@context": "https://schema.org", "@graph": graph})}
@@ -1288,7 +1288,7 @@ def destination(k):
     prac = ''.join(f'<div><small>{e(a)}</small><p>{e(b)}</p></div>' for a, b in PRACTICAL[k])
     note = '<p class="note mt">Every itinerary is a starting point: we tailor routes, lodges and pace to you.</p>'
     body = hero(c['hero'], c['alt_hero'], f'{c["name"]} safaris', c['h1'], e(c['lead']),
-                cta=f'<div class="cta"><a class="btn clay" href="contact.html">Plan a {c["name"]} safari</a><a class="btn ghost" href="#trips">See itineraries</a></div>',
+                cta=f'<div class="cta"><a class="btn clay" href="contact.html">Plan {"an" if c["name"][0] in "AEIOU" else "a"} {c["name"]} safari</a><a class="btn ghost" href="#trips">See itineraries</a></div>',
                 crumbs=[('Home', 'index.html'), ('Destinations', None), (c['name'], None)], short=True)
     body += f'''
 <section class="band" aria-labelledby="ov-h"><div class="wrap">
@@ -1319,7 +1319,7 @@ def destination(k):
 def trip(t):
     stops = ''.join(f'''<li><small>{e(lbl)}</small><h3>{e(place)}</h3><p>{e(txt)}</p>{f'<p class="stay">{e(stay)}</p>' if stay else ''}</li>''' for lbl, place, txt, stay in t['stops'])
     tags = ''.join(f'<li>{e(x)}</li>' for x in t['tags'])
-    incl = INCL + t.get('extra', [])
+    incl = t.get('incl', INCL) + t.get('extra', [])
     parks = ''.join(f'''<article><figure>{img(PARKS[n][2], PARKS[n][3])}</figure><small class="ctry">{e(COUNTRIES[PARKS[n][0]]["name"])}</small><h3>{e(n)}</h3><p>{e(PARKS[n][4])}</p><a class="link" href="{PARKS[n][0]}.html">Explore {e(COUNTRIES[PARKS[n][0]]["name"])}</a></article>''' for n in t['parks'] if n in PARKS)
     related = [x for x in TRIPS if x['id'] != t['id'] and (set(x['countries']) & set(t['countries']) or x['style'] == t['style'])][:3]
     first = t['countries'][0]
@@ -1352,16 +1352,16 @@ def itineraries():
     filters = grp('Destination', f('c', 'all', 'All', True) + ''.join(f('c', k, COUNTRIES[k]['name']) for k in ORDER) + f('c', 'multi', 'Multi-country'))
     filters += grp('Style', f('s', 'all', 'All', True) + ''.join(f('s', x.lower(), x) for x in STYLES))
     filters += grp('Duration', f('d', 'all', 'Any', True) + f('d', 's', 'Up to 7 days') + f('d', 'm', '8 to 10 days') + f('d', 'l', '11 days or more'))
-    body = hero('savanna-storks', 'Lone acacia on the open plains of the Maasai Mara', 'Safari itineraries', 'Tailor-made safari itineraries <em>in East Africa</em>',
-                'Ten journeys across Kenya, Tanzania, Uganda and Rwanda, from a classic week in the Mara to an eleven-day primate odyssey. Each one is a starting point we shape around you.',
+    body = hero('savanna-storks', 'Lone acacia on the open plains of the Maasai Mara', 'Safari itineraries', 'Tailor-made safari itineraries <em>in East and Southern Africa</em>',
+                f'{len(TRIPS)} journeys across Kenya, Tanzania, Uganda, Rwanda, South Africa, Botswana, Victoria Falls and Namibia. Each one is a starting point we shape around you.',
                 crumbs=[('Home', 'index.html'), ('Itineraries', None)], short=True)
     body += f'''<section class="band"><div class="wrap"><div class="ffilters">{filters}</div>
 <p class="note" id="trip-count" aria-live="polite"></p>
 <div class="trip-grid" id="trip-list">{"".join(trip_card(t, "h2") for t in TRIPS)}</div>
 <p class="note mt">Prices are guide prices per person sharing, for a private safari. They vary with season, group size and lodge choice.</p></div></section>
 {cta_band(h2='Not finding your perfect journey?', lead='Every itinerary we show is just a starting point. We design fully custom safaris around your dates, interests, budget and travel style.')}'''
-    page('itineraries.html', 'Safari Itineraries: Kenya, Tanzania, Uganda & Rwanda | African Nature Trek Safaris',
-         'Ten tailor-made safari itineraries in Kenya, Tanzania, Uganda and Rwanda: classic Kenya, the Serengeti migration, gorilla trekking, family safaris, honeymoons and bush and beach.',
+    page('itineraries.html', 'Safari Itineraries: East & Southern Africa | African Nature Trek Safaris',
+         f'{len(TRIPS)} tailor-made safari itineraries in East and Southern Africa: Kenya, Tanzania, Uganda, Rwanda, South Africa, Botswana, Victoria Falls and Namibia, from classic Kenya to the Okavango Delta.',
          body, cur='itineraries.html', preload='savanna-storks',
          graph=[crumbs_ld([('Home', ''), ('Itineraries', 'itineraries.html')]), {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'item': trip_ld(t)} for n, t in enumerate(TRIPS)]}])
 
@@ -1478,6 +1478,437 @@ def not_found():
 
 
 # ================================================================ v4: Go2Africa-style depth + animation hooks
+# ================================================================ SOUTHERN AFRICA (Dec 2026)
+# PLACEHOLDER IMAGES: no Southern Africa photos yet (image hosts blocked). Generic wildlife shots
+# with neutral alt text stand in; swap the image names in SA_IMG when real photos arrive.
+SA_IMG = {
+ 'south-africa-hero': ('lions-resting', 'Lions resting in long grass'),
+ 'south-africa-card': ('rhino-family', 'White rhino grazing with a calf'),
+ 'botswana-hero': ('boat-safari-hippos', 'Hippos in the water, seen from a safari boat'),
+ 'botswana-card': ('meru-elephants', 'Elephants gathered near water'),
+ 'zimzam-hero': ('walking-safari', 'Guests on a guided walking safari'),
+ 'zimzam-card': ('boat-safari-hippos', 'Hippos in a river, seen on a boat cruise'),
+ 'namibia-hero': ('tsavo-elephants', 'Elephants coated in dust after a dust bath'),
+ 'namibia-card': ('savanna-storks', 'Open plains under a wide sky'),
+}
+def _si(k): return SA_IMG[k]
+
+for _k in COUNTRIES: COUNTRIES[_k].setdefault('region', 'east')
+
+COUNTRIES['south-africa'] = dict(name='South Africa', region='south', hero=_si('south-africa-hero')[0], card=_si('south-africa-card')[0],
+   alt_hero=_si('south-africa-hero')[1], alt_card=_si('south-africa-card')[1],
+   title='South Africa Safari Tours | Kruger, Sabi Sand & Cape Town',
+   desc='Private South Africa safaris: Big Five game drives in the Kruger and the Sabi Sand, Cape Town, Cape Point and the Winelands. Malaria-free options and easy flights.',
+   h1='South Africa, <em>the Cape and the Kruger</em>',
+   lead='Leopard in the Sabi Sand, the Kruger\'s Big Five, then Table Mountain, Cape Point and the Winelands. South Africa has excellent roads, short flights and lodges at every level, so it is one of the easiest safari countries to plan.',
+   tagline='The Kruger, the Sabi Sand and Cape Town',
+   best=[1,1,1,1,2,2,2,2,2,2,1,1],
+   facts=[('Best time','May to October for game viewing; October to April for Cape Town'),('Ideal length','7 to 12 days'),('Gateways','Johannesburg (JNB), Cape Town (CPT), Skukuza (SZK)'),('Entry','Visa-free for many passports; check yours before travel')],
+   parks=[('Kruger National Park and the Sabi Sand','rhino-family','White rhino grazing with a calf','One of Africa\'s great Big Five parks, with private reserves such as the Sabi Sand along its western edge, known for leopard sightings and open-vehicle drives.')],
+   more=[('Cape Town and Table Mountain','The cableway or a hike up Table Mountain, the V&A Waterfront and the Bo-Kaap. Most of our South Africa trips start or end here.'),
+         ('Cape Point and the peninsula','Chapman\'s Peak Drive, the penguins at Boulders Beach and the cliffs of Cape Point, an easy day from the city.'),
+         ('The Cape Winelands','Stellenbosch and Franschhoek, about an hour from Cape Town, for wine tasting and long lunches.'),
+         ('The Panorama Route','Blyde River Canyon, God\'s Window and Bourke\'s Luck Potholes, on the escarpment above the Kruger.')],
+   faq=[('Is the Kruger malaria-free?','No. The Kruger and the Sabi Sand are low-risk malaria areas, highest in the wet summer months. If you want a malaria-free safari, ask us about Madikwe or the Eastern Cape reserves.'),
+        ('Kruger or a private reserve?','The national park is vast and good value, with self-drive and lodges inside. Private reserves such as the Sabi Sand cost more but include open-vehicle drives with a tracker, off-road driving to sightings and very few vehicles.'),
+        ('When is the best time to go?','For game viewing, May to October is dry and animals gather at water. For Cape Town, October to April is warm and sunny. Many trips do both and accept a little compromise on one.'),
+        ('Can I combine South Africa with East Africa?','Yes. There are direct flights from Johannesburg and Cape Town to Nairobi, so a Kenya safari followed by Cape Town works well.')])
+
+COUNTRIES['botswana'] = dict(name='Botswana', region='south', hero=_si('botswana-hero')[0], card=_si('botswana-card')[0],
+   alt_hero=_si('botswana-hero')[1], alt_card=_si('botswana-card')[1],
+   title='Botswana Safari Tours | Okavango Delta & Chobe Fly-in Safaris',
+   desc='Private Botswana safaris: mokoro trips and walks in the Okavango Delta, elephants and river cruises in Chobe, light-aircraft flights between small camps.',
+   h1='Botswana, <em>wild water and elephants</em>',
+   lead='The Okavango Delta floods a desert every winter, and Chobe holds some of the largest elephant herds in Africa. Botswana keeps visitor numbers low, so camps are small and you often have sightings to yourself.',
+   tagline='The Okavango Delta and Chobe',
+   best=[1,1,1,1,2,2,2,2,2,2,1,1],
+   facts=[('Best time','May to October, when the Delta floods and animals gather at water'),('Ideal length','6 to 10 days'),('Gateways','Maun (MUB), Kasane (BBK), or by road from Victoria Falls'),('Entry','Visa-free for many passports; check yours before travel')],
+   parks=[('Okavango Delta and Moremi','boat-safari-hippos','Hippos in the water, seen from a safari boat','A maze of channels, lagoons and islands where you explore by mokoro dug-out canoe, on foot and by boat, as well as on game drives.'),
+          ('Chobe National Park','meru-elephants','Elephants gathered near water','The Chobe riverfront near Kasane, famous for elephant herds at the water and for boat cruises at sunset.')],
+   more=[('Khwai and the Moremi woodlands','Private concession land next to Moremi, with night drives and walks.'),
+         ('Savute','Dry channel country in the heart of Chobe, known for lion and hyena.'),
+         ('The Makgadikgadi Pans','Salt pans with meerkats and zebra migrations in the wet season.'),
+         ('Maun','The gateway town on the edge of the Delta, and the start of most flights into the camps.')],
+   faq=[('Why does Botswana cost more?','The government keeps tourism low-volume and high-value. Camps are small, many are reached only by light aircraft and the price usually includes all meals, drinks and activities.'),
+        ('Is the Okavango Delta reached by road?','Most Delta camps are reached by light aircraft from Maun or Kasane, a flight of 20 to 60 minutes. Here the flights are part of the safari, not a shortcut. Khwai and Chobe can be reached by road.'),
+        ('When is the flood in the Okavango?','Rain falls in Angola in summer and reaches the Delta months later, so the water peaks from about June to August, in the dry season. That is the best time for mokoro trips.'),
+        ('How strict are the luggage limits?','Light aircraft take soft bags only, usually up to 20 kg per person including hand luggage. We can store extra bags in Maun or Kasane.')])
+
+COUNTRIES['zimbabwe-zambia'] = dict(name='Zimbabwe & Zambia', region='south', hero=_si('zimzam-hero')[0], card=_si('zimzam-card')[0],
+   alt_hero=_si('zimzam-hero')[1], alt_card=_si('zimzam-card')[1],
+   title='Victoria Falls Tours | Zimbabwe & Zambia Safaris',
+   desc='Victoria Falls from Zimbabwe or Zambia: the rainforest walk, sunset cruises on the Zambezi, Chobe day trips and walking safaris. Easy to combine with Botswana or Kenya.',
+   h1='Victoria Falls, <em>the smoke that thunders</em>',
+   lead='The Zambezi drops more than 100 metres into a narrow gorge on the border between Zimbabwe and Zambia. Two nights here give you the falls, a sunset cruise and an easy hop to Chobe in Botswana.',
+   tagline='Victoria Falls and the Zambezi',
+   best=[1,1,2,2,2,2,2,2,1,1,1,1],
+   facts=[('Best time','March to July for the fullest falls; August to December for clear views and safaris'),('Ideal length','2 to 4 nights, often added to Botswana'),('Gateways','Victoria Falls (VFA), Livingstone (LVI)'),('Entry','Visas for most; the KAZA UniVisa (US$50) covers both countries')],
+   parks=[('Victoria Falls','boat-safari-hippos','Hippos in a river, seen on a boat cruise','The falls themselves, the rainforest walk along the gorge, and sunset cruises on the Zambezi above them.')],
+   more=[('Livingstone, Zambia','The Zambian side, with Livingstone Island and, in low water, Devil\'s Pool at the edge of the falls.'),
+         ('Hwange National Park, Zimbabwe','Zimbabwe\'s largest park, about two hours from Victoria Falls, with big elephant herds.'),
+         ('South Luangwa, Zambia','The home of the walking safari, reached by a flight from Lusaka.'),
+         ('Lower Zambezi, Zambia','Canoeing past elephants and hippos on the river.')],
+   faq=[('Which side of Victoria Falls is better?','Zimbabwe has about three quarters of the falls and the classic rainforest viewpoints. Zambia has Livingstone Island and Devil\'s Pool in low water. With the KAZA UniVisa you can see both.'),
+        ('When is the water highest?','The falls are fullest from about March to May, when the spray can hide the view and soak you. From September to December the flow drops, the views are clearer and parts of the Zambian side can run dry.'),
+        ('What does it cost to enter the falls?','On the Zimbabwe side the rainforest entry fee for international visitors is US$58 (2026). Our prices include a guided tour with the fee.'),
+        ('Can I combine Victoria Falls with Kenya?','Yes. Kenya Airways flies direct from Nairobi to Victoria Falls, so a Maasai Mara safari followed by the falls and Chobe is an easy trip.')])
+
+COUNTRIES['namibia'] = dict(name='Namibia', region='south', hero=_si('namibia-hero')[0], card=_si('namibia-card')[0],
+   alt_hero=_si('namibia-hero')[1], alt_card=_si('namibia-card')[1],
+   title='Namibia Safari Tours | Sossusvlei, Damaraland & Etosha',
+   desc='Private guided Namibia safaris by road: the red dunes of Sossusvlei, Swakopmund, desert-adapted elephants in Damaraland and the waterholes of Etosha.',
+   h1='Namibia, <em>desert and wide skies</em>',
+   lead='Red dunes at Sossusvlei, the cold Atlantic at Swakopmund, desert-adapted elephants in Damaraland and the white pan of Etosha. Namibia is a road trip on good gravel, with some of the clearest night skies on earth.',
+   tagline='Sossusvlei, Damaraland and Etosha',
+   best=[1,1,1,1,2,2,2,2,2,2,1,1],
+   facts=[('Best time','May to October, dry and cool, with animals at Etosha\'s waterholes'),('Ideal length','10 to 14 days'),('Gateways','Windhoek (WDH), Walvis Bay (WVB)'),('Entry','Visa rules vary by passport; check yours before travel')],
+   parks=[('Etosha National Park','tsavo-elephants','Elephants coated in dust after a dust bath','A huge salt pan ringed by waterholes, where elephant, lion, black rhino and giraffe come to drink in the dry months.'),
+          ('Sossusvlei and the Namib','savanna-storks','Open plains under a wide sky','The tallest red dunes in the world, Deadvlei\'s dead camelthorn trees and Sesriem Canyon in the Namib-Naukluft park.')],
+   more=[('Swakopmund','A small German-era town on the Atlantic, with dune activities, kayaking with seals and Walvis Bay lagoon.'),
+         ('Damaraland and Twyfelfontein','Rock engravings thousands of years old and desert-adapted elephants in the dry riverbeds.'),
+         ('The Skeleton Coast','Shipwrecks, fog and seal colonies along the northern coast.'),
+         ('Windhoek','The small, relaxed capital where most trips begin.')],
+   faq=[('Is Namibia a self-drive country?','Many people self-drive, but distances are long and most roads are gravel. A private guide and vehicle means you watch the scenery, not the road, and someone knows where the animals are in Etosha.'),
+        ('How far are the drives?','Expect four to six hours on travel days, with stops. We keep at least two nights in each area so that every other day is spent exploring.'),
+        ('What are Namibia\'s park fees?','From 1 April 2026, foreign adults pay N$280 a day for Etosha and the Namib-Naukluft park, plus a vehicle fee. Our prices include all park fees.'),
+        ('Is Namibia malaria-free?','Most of the central and southern routes, including Sossusvlei and Swakopmund, are malaria-free. Etosha is low risk, mostly in the wet season. Ask your doctor.')])
+
+ORDER[:] = list(ORDER) + ['south-africa', 'botswana', 'zimbabwe-zambia', 'namibia']
+PARKS.update({p[0]: (k,) + p for k in ['south-africa', 'botswana', 'zimbabwe-zambia', 'namibia'] for p in COUNTRIES[k]['parks']})
+
+WHY_GO.update({
+ 'south-africa': [('Leopard country','The Sabi Sand is one of the best places in Africa to see leopard, often at close range from an open vehicle.'),('The Big Five in the Kruger','Lion, leopard, elephant, buffalo and rhino across a park the size of a small country.'),('Cape Town','A city between the mountain and the sea, with food, wine and beaches to match.'),('Easy to travel','Good roads, short domestic flights and lodges at every budget.'),('Malaria-free options','Reserves such as Madikwe and those in the Eastern Cape suit families with young children.')],
+ 'botswana': [('The Okavango Delta','A flooded desert you explore by mokoro, on foot and by boat, as well as on game drives.'),('Elephants in Chobe','Some of the largest elephant herds in Africa, best seen from a boat on the Chobe River.'),('Small, exclusive camps','Low-volume tourism means few vehicles and small camps.'),('Flying between camps','Light-aircraft flights over the Delta are part of the experience.'),('Wild dog and big cats','Moremi and the private concessions are known for wild dog, lion and leopard.')],
+ 'zimbabwe-zambia': [('Victoria Falls','One of the largest curtains of falling water on earth.'),('Sunset on the Zambezi','A cruise above the falls, with hippos and elephants on the banks.'),('Easy to combine','An hour from Chobe and a direct flight from Nairobi, Johannesburg or Cape Town.'),('Adventure','Bungee jumping, white-water rafting and helicopter flights over the gorge.'),('Walking safaris','Zambia\'s South Luangwa is where walking safaris began.')],
+ 'namibia': [('Sossusvlei','Climb red dunes at sunrise and walk into Deadvlei.'),('Etosha\'s waterholes','In the dry months animals come to drink in front of you.'),('Desert-adapted elephants','Elephants that survive in the dry riverbeds of Damaraland.'),('Space and silence','Huge landscapes, very few people and some of the darkest skies anywhere.'),('A road trip','Good gravel roads and small lodges make Namibia ideal for a guided drive.')],
+})
+ACCOM.update({
+ 'south-africa': [('Private game lodges','Lodges in the Sabi Sand and other private reserves, with game drives and meals included.'),('Kruger park lodges','Lodges and rest camps inside the national park, the best value.'),('City hotels','Hotels at the V&A Waterfront and in the city centre in Cape Town.'),('Winelands guesthouses','Small guesthouses on wine estates around Stellenbosch and Franschhoek.')],
+ 'botswana': [('Delta camps','Small tented camps on islands in the Okavango, usually reached by air, with all activities included.'),('Chobe river lodges','Lodges on the Chobe River near Kasane, with boat cruises and game drives.'),('Concession camps','Camps on private land next to Moremi and Chobe, with night drives and walks.'),('Maun lodges','Riverside lodges for the night before you fly into the Delta.')],
+ 'zimbabwe-zambia': [('Town lodges','Lodges and hotels in Victoria Falls town, within walking distance of the falls.'),('River lodges','Lodges on the Zambezi upstream of the falls, on both sides of the river.'),('Bush camps','Camps in Hwange and South Luangwa for a full safari.'),('Boutique hotels','Small, stylish hotels in Livingstone.')],
+ 'namibia': [('Desert lodges','Lodges near Sesriem for sunrise at the dunes.'),('Coastal hotels','Hotels in Swakopmund for the Atlantic coast.'),('Damaraland camps','Camps set into the rocks among the mountains of Damaraland.'),('Etosha lodges','Lodges just outside the Etosha gates, with drives inside the park.')],
+})
+PRACTICAL.update({
+ 'south-africa': [('Entry','Visa-free for many passports for up to 90 days; check yours before travel.'),('Getting there','OR Tambo (Johannesburg) or Cape Town International, with direct flights from Nairobi.'),('Currency','South African rand (ZAR). Cards are accepted almost everywhere.'),('Language and time','English is widely spoken. South Africa Time, UTC+2.'),('Health','The Kruger is a low-risk malaria area; Cape Town is malaria-free. A yellow fever certificate is needed if you arrive from a yellow fever country, including Kenya.')],
+ 'botswana': [('Entry','Visa-free for many passports; check yours before travel.'),('Getting there','Fly to Maun or Kasane via Johannesburg, or drive in from Victoria Falls.'),('Currency','Botswana pula (BWP). US dollars are accepted at camps.'),('Language and time','English and Setswana. Central Africa Time, UTC+2.'),('Health','Malaria precautions advised in the north. A yellow fever certificate is needed if you arrive from a yellow fever country.')],
+ 'zimbabwe-zambia': [('Entry','Visas for most passports; the KAZA UniVisa (US$50) covers Zimbabwe and Zambia and day trips to Chobe.'),('Getting there','Victoria Falls (VFA) or Livingstone (LVI), with direct flights from Nairobi and Johannesburg.'),('Currency','US dollars are widely used in Victoria Falls. Zambia uses the kwacha (ZMW).'),('Language and time','English is widely spoken. Central Africa Time, UTC+2.'),('Health','Malaria precautions advised. A yellow fever certificate may be checked if you arrive from Kenya.')],
+ 'namibia': [('Entry','Visa rules vary by passport, and some nationalities now need a visa; check before you travel.'),('Getting there','Hosea Kutako International (Windhoek), mostly via Johannesburg or Cape Town.'),('Currency','Namibian dollar (NAD), equal to the rand, which is also accepted.'),('Language and time','English is the official language. Central Africa Time, UTC+2.'),('Health','Sossusvlei and the coast are malaria-free; Etosha is low risk. A yellow fever certificate is needed if you arrive from a yellow fever country.')],
+})
+
+def _pg(key, **kw): PG[key] = kw
+_pg('kruger', name='Kruger National Park and the Sabi Sand', country='south-africa', img='rhino-family', short='Kruger & Sabi Sand',
+  title='Kruger & Sabi Sand Safari Guide: When to Go, Where to Stay | African Nature Trek Safaris',
+  desc='Kruger National Park and Sabi Sand safari guide: Big Five, leopard sightings, best time to visit, 2026 conservation fees, lodges and how to get there.',
+  h1='The Kruger and the Sabi Sand, <em>Big Five country</em>',
+  lead='Nearly two million hectares of bushveld with the Big Five, and along its western edge the private Sabi Sand, where open-vehicle drives with a tracker bring you close to leopard.',
+  facts=[('Area','About 19,500 km² of national park, plus private reserves along the western boundary'),('From Johannesburg','About 1 hour by air to Skukuza, or 5 to 6 hours by road'),('Best time','May to October'),('Known for','Leopard, the Big Five, open-vehicle drives')],
+  intro=['The Kruger is one of Africa\'s oldest and best-run parks, with tar and gravel roads, rest camps and lodges inside. It suits travellers who want good wildlife at good value, and it is the only major park in Southern Africa where self-drive is easy.',
+         'The Sabi Sand shares an unfenced boundary with the Kruger, so the animals move freely between them. Its lodges run drives in open vehicles with a ranger and a tracker, can drive off-road to sightings and limit the number of vehicles at each one. It is known in particular for relaxed leopards.'],
+  reasons=[('Leopard','The Sabi Sand is one of the most reliable places in Africa to see leopard, often for long periods.',['Leopards used to vehicles over generations','Off-road driving to sightings in private reserves','Night drives with a spotlight']),
+           ('The Big Five','Lion, leopard, elephant, buffalo and rhino all live here, along with wild dog and cheetah.',['Rhino protected by intensive anti-poaching work','Wild dog dens in some years','Over 500 bird species']),
+           ('Bush walks','Morning walks with an armed ranger show you tracks, plants and smaller creatures you miss from the vehicle.',['Walks of two to three hours','Offered by most private lodges','Minimum age usually 12']),
+           ('The Panorama Route','On the escarpment above the park, the Blyde River Canyon and God\'s Window are an easy half day by road.',['Viewpoints over the canyon','Bourke\'s Luck Potholes','Good on an arrival or departure day'])],
+  seasons=[('January to March','Hot and green, with afternoon storms. Many animals have young and birding is excellent, but thick bush makes game harder to spot.'),
+           ('April to May','The rains end and the grass starts to thin. Cooler days, good game viewing and fewer visitors.'),
+           ('June to October','The dry season and the best time for game. Animals gather at rivers and waterholes and the bush is open.'),
+           ('November and December','The first rains and the first young impala. Hot, with fresh green grass.')],
+  table=[('Dry, cool mornings, warm days','Hot and humid, with afternoon storms'),('Animals gathered at water, open bush','Newborn animals and migrant birds'),('Busy in school holidays','Quieter, except over Christmas'),('Peak lodge rates','Some lodges offer lower green-season rates')],
+  best=[1,1,1,1,2,2,2,2,2,2,1,1],
+  tip='May and early June are our favourite: the bush is drying out, the days are mild and lodges are quieter than in August.',
+  stay=[('Private lodges in the Sabi Sand','Lodges with all meals and two drives a day included. Arathusa Safari Lodge, overlooking a waterhole, is one we use.'),('Lodges inside the Kruger','Concession lodges in the national park, good value and well placed.'),('Rest camps','Simple SANParks chalets inside the park, the cheapest way to stay.')],
+  getting='Airlink flies direct to Skukuza from Cape Town and Johannesburg, and there are flights to Kruger Mpumalanga (Nelspruit) and Hoedspruit. From the airstrip, the lodge transfer takes 30 to 90 minutes. By road, Johannesburg to the Sabi Sand takes about 5 to 6 hours.',
+  faq=[('What does the Kruger cost to enter?','From 1 November 2026 the daily conservation fee for international adults is R692 (about US$40). Private reserves such as the Sabi Sand charge their own levy. Our prices include all fees.'),
+       ('How many nights do I need?','Three nights in a private reserve gives you six game drives, which is usually enough for the Big Five. Add two nights inside the national park for a broader picture.'),
+       ('Kruger or Sabi Sand?','The Sabi Sand is better for leopard and close sightings. The national park is better value and has more variety. Many guests do both.')])
+
+_pg('okavango-delta', name='Okavango Delta and Moremi', country='botswana', img='boat-safari-hippos', short='Okavango Delta',
+  title='Okavango Delta Safari Guide: Mokoro, Flood Season & Camps | African Nature Trek Safaris',
+  desc='Okavango Delta and Moremi safari guide: mokoro trips, walking, the flood season, best time to visit, park fees, camps and light-aircraft flights from Maun.',
+  h1='The Okavango Delta, <em>a flooded desert</em>',
+  lead='A river that never reaches the sea spreads into thousands of channels, lagoons and islands in the Kalahari. You explore it by mokoro, on foot and by boat, and fly between camps over the water.',
+  facts=[('Area','About 15,000 km² of channels, islands and floodplains'),('From Maun','20 to 45 minutes by light aircraft'),('Best time','June to October'),('Known for','Mokoro trips, walks, wild dog, elephants')],
+  intro=['The Okavango River rises in Angola and flows south-east into Botswana, where it spreads out and sinks into the Kalahari sand. The flood arrives months after the rains, so the water is highest in the dry winter months, just when animals need it most.',
+         'Most of the Delta is private concessions and the Moremi Game Reserve. Camps are small and many can only be reached by light aircraft, so you see few other people. Water camps focus on mokoro and boat trips. Land camps run game drives and walks.'],
+  reasons=[('The mokoro','Glide through the reeds in a dug-out canoe, poled by a local guide, past water lilies, reed frogs and elephants crossing the channels.',['Silent, eye-level with the water','Best from June to September','Run by guides from local communities']),
+           ('Walking','Guided walks across islands, tracking animals on foot with an experienced guide.',['Morning walks before it gets hot','Good for birds and tracks','Most camps offer walks']),
+           ('Predators','Moremi is known for wild dog, lion and leopard, and for the red lechwe that splash across the floodplains.',['Wild dog packs, especially in winter','Lion prides on the islands','Leopard in the riverine woodland']),
+           ('Flying over the Delta','Light-aircraft flights between camps show you the patterns of channels and islands from the air.',['Flights of 20 to 60 minutes','Soft bags, about 20 kg each','Helicopter flights can be added'])],
+  seasons=[('December to March','The rainy season. Hot, green and full of young animals, with migrant birds. Water levels are low.'),
+           ('April to May','The flood is arriving from Angola. Cooler, with good value rates.'),
+           ('June to August','Peak flood and peak season. Cool mornings, the best mokoro trips and animals gathered on the islands.'),
+           ('September to November','The water drops and it gets very hot. Excellent game viewing as animals concentrate at the remaining water.')],
+  table=[('Dry, cool to hot','Hot and humid, with storms'),('Peak flood, mokoro trips, concentrated game','Green landscapes, young animals, birding'),('Busy and booked well ahead','Quieter, fewer guests'),('Highest rates','Lower green-season rates')],
+  best=[1,1,1,1,2,2,2,2,2,2,1,1],
+  tip='May and early June catch the first of the flood with lower rates than July and August.',
+  stay=[('Water camps','Island camps where activities are mostly by mokoro and boat. Oddballs\' Enclave is one we use.'),('Land camps','Camps in Moremi and the private concessions with game drives and walks.'),('Maun lodges','Riverside lodges in Maun for the night before or after the Delta.')],
+  getting='Fly to Maun via Johannesburg, then take a light aircraft to your camp\'s airstrip, usually 20 to 45 minutes. Flights between camps and on to Kasane are booked as part of the safari. Luggage is limited to soft bags of about 20 kg per person.',
+  faq=[('What does it cost to enter Moremi?','Under the 2026 tariff, international adults pay BWP 270 (about US$20) a day for Moremi and Chobe. Botswana has announced new fees, so we confirm the rate for your dates. Most Delta camps include fees in their rates.'),
+       ('Water camp or land camp?','A water camp gives you the mokoro and quiet channels. A land camp gives you more big game on drives. Two nights in each is the best combination.'),
+       ('Is the Delta good for children?','Many camps take children from about 6, some from 12, and mokoro trips have age limits. We choose camps that welcome families.')])
+
+_pg('chobe', name='Chobe National Park', country='botswana', img='meru-elephants', short='Chobe',
+  title='Chobe National Park Safari Guide: River Cruises & Elephants | African Nature Trek Safaris',
+  desc='Chobe National Park safari guide: elephant herds, Chobe River boat cruises, Savute, best time to visit, park fees, lodges in Kasane and links to Victoria Falls.',
+  h1='Chobe, <em>the river of elephants</em>',
+  lead='In the dry season thousands of elephants come down to the Chobe River. Seen from a small boat at sunset, with hippos and crocodiles around you, it is one of Africa\'s great sights.',
+  facts=[('Area','About 11,700 km²'),('From Victoria Falls','About 1.5 hours by road via the Kazungula border'),('Best time','May to October'),('Known for','Elephants, river cruises, Savute\'s predators')],
+  intro=['Chobe\'s riverfront, next to the town of Kasane, is the most visited part of the park. Game drives follow the floodplain, and boat cruises take you close to elephants swimming and drinking, buffalo herds and big crocodiles.',
+         'Further south, Savute and Linyanti are wilder and quieter, known for lion and hyena. Because Kasane is so close to Victoria Falls, Chobe is easy to add to a trip there, either for a day or for two or three nights.'],
+  reasons=[('Elephants','Chobe has one of the largest elephant populations in Africa, and the herds come to the river in the dry season.',['Herds of a hundred or more at the river','Swimming elephants in the afternoon','Best from July to October']),
+           ('River cruises','A small boat puts you at water level with elephants, hippos, crocodiles and water birds.',['Morning and afternoon cruises','Photographic boats with camera mounts available','Sunset over the Namibian floodplain']),
+           ('Big cats','Lion hunt buffalo on the floodplains, and Savute is known for its lion and hyena.',['Riverfront drives morning and afternoon','Savute for predators','Leopard in the woodland']),
+           ('Easy to combine','An hour and a half from Victoria Falls, and connected by light aircraft to the Okavango Delta.',['Road transfer from Victoria Falls','Day trips from the falls','Flights to the Delta from Kasane'])],
+  seasons=[('December to March','Wet and green. Many elephants move inland, but the birding is excellent.'),
+           ('April to June','Cooling down, with water still inland. Good value rates.'),
+           ('July to October','Dry and hot. Elephant herds crowd the river and game viewing is at its best.'),
+           ('November','The first rains, very hot. Herds start moving away from the river.')],
+  table=[('Dry, warm to very hot','Hot, with afternoon storms'),('Elephant herds at the river','Green landscapes and migrant birds'),('Busy riverfront','Quiet'),('Highest rates','Lower rates')],
+  best=[1,1,1,1,2,2,2,2,2,2,1,1],
+  tip='Take an afternoon boat cruise rather than a drive on at least one day. The light and the elephants are best on the water.',
+  stay=[('River lodges in Kasane','Lodges on the Chobe River with boat cruises and drives included. Chobe Bakwena Lodge and Chobe Safari Lodge are ones we use.'),('Lodges inside the park','A few lodges inside the park on the riverfront, at a higher price.'),('Savute camps','Camps in the south of the park for a wilder stay.')],
+  getting='Kasane has an airport with flights from Johannesburg, and light aircraft connect it with the Okavango Delta. From Victoria Falls it is about an hour and a half by road via the Kazungula border.',
+  faq=[('How long should I stay in Chobe?','Two nights gives you two boat cruises and two drives. A day trip from Victoria Falls works if you are short of time.'),
+       ('What are the park fees?','Under the 2026 tariff, international adults pay BWP 270 (about US$20) a day. New fees have been announced, so we confirm the rate when you book.'),
+       ('Can I do Chobe as a day trip from Victoria Falls?','Yes. A full day with a morning cruise, lunch and an afternoon drive is popular. Staying two nights is better if you can.')])
+
+_pg('victoria-falls', name='Victoria Falls', country='zimbabwe-zambia', img='boat-safari-hippos', short='Victoria Falls',
+  title='Victoria Falls Guide: When to Go, Fees, Activities & Where to Stay | African Nature Trek Safaris',
+  desc='Victoria Falls travel guide: Zimbabwe or Zambia side, high and low water, 2026 entry fees, sunset cruises, activities, KAZA UniVisa and where to stay.',
+  h1='Victoria Falls, <em>Mosi-oa-Tunya</em>',
+  lead='The Zambezi drops into a gorge almost 1.7 km wide. Walk the rainforest path opposite the falls, take a sunset cruise upstream, and add Chobe for elephants an hour and a half away.',
+  facts=[('Width','About 1.7 km, with a drop of more than 100 metres'),('From Kasane','About 1.5 hours by road'),('Best time','March to July for the fullest flow; August to December for clear views'),('Known for','The falls, Zambezi cruises, adventure activities')],
+  intro=['Victoria Falls sits on the border between Zimbabwe and Zambia. Most of the classic viewpoints are on the Zimbabwe side, along a rainforest path facing the falls. The Zambian side gives you Livingstone Island and, when the water is low, Devil\'s Pool on the lip of the falls.',
+         'Two nights is the usual stay: a guided tour of the falls, a sunset cruise on the Zambezi, and time for a helicopter flight, rafting in the gorge or a day trip to Chobe in Botswana.'],
+  reasons=[('The rainforest walk','A path with sixteen viewpoints facing the falls, through rainforest kept alive by the spray.',['About two hours with a guide','Raincoats needed at high water','Open daily from early morning']),
+           ('Sunset on the Zambezi','A cruise on the wide river above the falls, with hippos, crocodiles and elephants on the islands.',['About two and a half hours','Drinks and snacks on board','Departures every afternoon']),
+           ('Adventure','The gorge below the falls is famous for white-water rafting, bungee jumping and swings.',['Rafting best from August to December','Bungee from the Victoria Falls Bridge','Helicopter flights over the falls']),
+           ('Chobe next door','Elephants and river cruises in Botswana, easy as a day trip or a two-night stay.',['About 1.5 hours by road','KAZA UniVisa allows day trips','Also connects to the Okavango'])],
+  seasons=[('January to February','The water is rising after the rains. Hot and humid.'),
+           ('March to May','The fullest flow. Thundering water and so much spray that views can be hidden. You will get wet.'),
+           ('June to August','Still a strong flow with clearer views. Cool, dry and the most popular time.'),
+           ('September to December','Low water. The rock face shows on the Zambian side, Devil\'s Pool opens and rafting is at its best. Very hot by November.')],
+  table=[('Full flow, heavy spray','Lower flow, clear views of the gorge'),('Dramatic, you will get soaked','Devil\'s Pool and the best rafting'),('Busy from June to August','Quieter'),('Similar prices all year','Similar prices all year')],
+  best=[1,1,2,2,2,2,2,2,1,1,1,1],
+  tip='June and July give you strong water with views you can still see through the spray.',
+  stay=[('Lodges in town','Hotels and lodges in Victoria Falls town. Ilala Lodge is a ten-minute walk from the falls entrance.'),('River lodges','Lodges on the Zambezi upstream, quieter and with river views.'),('Livingstone hotels','Hotels on the Zambian side, near the falls and the river.')],
+  getting='Victoria Falls Airport has direct flights from Johannesburg, Cape Town and Nairobi (Kenya Airways). Livingstone Airport, on the Zambian side, has flights from Johannesburg and Nairobi. Kasane in Botswana is about an hour and a half away by road.',
+  faq=[('What does it cost to see the falls?','On the Zimbabwe side the entry fee for international visitors is US$58 (2026). Our prices include a guided tour with the fee.'),
+       ('Do I need a visa?','Most visitors need one. The KAZA UniVisa (US$50) covers both Zimbabwe and Zambia and allows day trips to Chobe in Botswana.'),
+       ('How many nights do I need?','Two nights is ideal: the falls, a sunset cruise and one activity or a day in Chobe.')])
+
+_pg('etosha', name='Etosha National Park', country='namibia', img='tsavo-elephants', short='Etosha',
+  title='Etosha National Park Safari Guide: Waterholes, Season & Lodges | African Nature Trek Safaris',
+  desc='Etosha National Park safari guide: floodlit waterholes, black rhino, elephants, the Etosha Pan, best time to visit, 2026 park fees and where to stay.',
+  h1='Etosha, <em>the great white place</em>',
+  lead='A salt pan you can see from space, ringed by waterholes. In the dry months elephant, lion, black rhino and giraffe come to drink, and all you have to do is wait.',
+  facts=[('Area','About 22,900 km², around a 4,800 km² salt pan'),('From Windhoek','About 4.5 to 5 hours by road'),('Best time','June to October'),('Known for','Waterholes, black rhino, elephant, lion')],
+  intro=['Etosha is unlike the bush parks of East Africa. Much of it is open, pale grassland and mopane scrub around the great pan, and the wildlife comes to the waterholes, so a good guide parks at the right one and waits.',
+         'Stay just outside Andersson Gate in the south or Von Lindequist Gate in the east, or inside at one of the rest camps with a floodlit waterhole, where rhino often come to drink after dark.'],
+  reasons=[('The waterholes','Okaukuejo, Halali and Namutoni all have waterholes where animals arrive one after another through the day.',['Elephant herds in the afternoon','Floodlit waterholes at night','Lion waiting for prey']),
+           ('Black rhino','Etosha is one of the strongholds of the black rhino, often seen at night at the floodlit waterholes.',['Best seen at Okaukuejo at night','Also white rhino in some areas','Strict protection inside the park']),
+           ('The pan','The huge, white salt pan shimmers in the heat and fills with water and flamingos after good rains.',['Viewpoints onto the pan','Flamingos in wet years','Wonderful light at sunset']),
+           ('Easy game viewing','Open country and good roads make Etosha a relaxed park, and the animals are easy to see.',['Springbok, oryx and zebra herds','Cheetah on the plains','Good for families'])],
+  seasons=[('January to April','The rainy season. Green, with young animals and birds, but game disperses away from the waterholes.'),
+           ('May','The rains have ended and the bush dries out. Good value and quiet.'),
+           ('June to October','The dry season and the best time. Animals concentrate at the waterholes.'),
+           ('November and December','Very hot before the rains. Excellent game at the waterholes, if you can take the heat.')],
+  table=[('Dry, cool nights, warm days','Hot and green, with storms'),('Animals concentrated at waterholes','Young animals, migrant birds, flamingos'),('Busy from July to September','Quiet'),('Higher rates','Lower rates')],
+  best=[1,1,1,1,2,2,2,2,2,2,1,1],
+  tip='Stay three nights and split them between the south and the east of the park, to see different waterholes and avoid long drives.',
+  stay=[('Lodges near Andersson Gate','Lodges just outside the southern gate, close to Okaukuejo. Etosha Safari Lodge is one we use.'),('Lodges near Von Lindequist Gate','Lodges near the eastern gate and Namutoni. Mokuti Etosha Lodge is one we use.'),('Rest camps in the park','Okaukuejo, Halali and Namutoni, with floodlit waterholes.')],
+  getting='Etosha is about 4.5 to 5 hours by road from Windhoek. Most guests drive in as part of a longer Namibia trip, from Damaraland in the west or the Waterberg in the south. Light aircraft fly to airstrips near the park.',
+  faq=[('What are the park fees?','From 1 April 2026, foreign adults pay N$280 a day, plus a vehicle fee. Our prices include all fees.'),
+       ('How many nights do I need?','Two to three nights. Three lets you see both the south and the east of the park.'),
+       ('Can we drive ourselves?','Yes, the roads are good. A guide knows the waterholes and the animals, which makes a big difference.')])
+
+_pg('sossusvlei', name='Sossusvlei and the Namib', country='namibia', img='savanna-storks', short='Sossusvlei',
+  title='Sossusvlei & Deadvlei Guide: Dunes, Best Time & Lodges | African Nature Trek Safaris',
+  desc='Sossusvlei and Deadvlei guide: the red dunes of the Namib, sunrise on Dune 45 and Big Daddy, Sesriem Canyon, best time to visit, park fees and lodges.',
+  h1='Sossusvlei, <em>the red dunes of the Namib</em>',
+  lead='Some of the tallest dunes on earth turn red and orange at sunrise. Walk into Deadvlei, where camelthorn trees have stood dead on a white clay pan for hundreds of years.',
+  facts=[('Location','Namib-Naukluft National Park, south-west Namibia'),('From Windhoek','About 5 hours by road'),('Best time','April to October'),('Known for','Red dunes, Deadvlei, night skies')],
+  intro=['The dunes of Sossusvlei rise more than 300 metres above the valley floor. Their colour comes from iron oxide, and it is strongest in the low light of early morning and late afternoon.',
+         'Most visitors enter through Sesriem Gate at sunrise, drive the 60 km to the dunes and climb before the heat. Staying close to the gate is important, so you are among the first in.'],
+  reasons=[('Sunrise on the dunes','Climb Dune 45 or Big Daddy and watch the light move across the sand.',['Enter at the gate at sunrise','Climbs of 45 minutes to 2 hours','Carry water and a hat']),
+           ('Deadvlei','A white pan with dark, dead camelthorn trees against red dunes and blue sky.',['A walk of about 1 km from the parking','Best in the morning','A photographer\'s favourite']),
+           ('Sesriem Canyon','A narrow canyon cut by the Tsauchab River, cool in the morning and easy to walk.',['About an hour','Close to the gate','Good in the afternoon']),
+           ('Dark skies','The Namib is one of the darkest places on earth, and many lodges have telescopes and star talks.',['Milky Way overhead','Star talks at some lodges','Best around the new moon'])],
+  seasons=[('December to March','Hot, with temperatures above 35°C at midday. Start very early.'),
+           ('April to May','Warm days and cooler nights. A good time with fewer visitors.'),
+           ('June to August','Cool to cold mornings, mild days. Clear skies.'),
+           ('September to November','Warming up, with clear air and good light.')],
+  table=[('Cool mornings, warm days','Very hot middays'),('Comfortable dune climbs','Short, early climbs only'),('Busier in July and August','Quieter'),('Higher rates','Lower rates')],
+  best=[1,1,1,2,2,2,2,2,2,2,1,1],
+  tip='Stay two nights, so you have one full sunrise morning at the dunes without rushing.',
+  stay=[('Lodges near Sesriem','Lodges close to the gate for an early start. Desert Homestead Lodge is one we use.'),('Lodges inside the gate','A few lodges inside the park can enter before sunrise, at a higher price.'),('Private reserves','Reserves nearby with dune drives and stargazing.')],
+  getting='Sossusvlei is about 5 hours by road from Windhoek, much of it on gravel through the Khomas Highland. Light aircraft fly to airstrips near Sesriem.',
+  faq=[('What are the park fees?','From 1 April 2026, foreign adults pay N$280 a day for the Namib-Naukluft park, plus a vehicle fee. Our prices include all fees.'),
+       ('Which dune should I climb?','Dune 45 is shorter and easy to reach. Big Daddy is taller and harder, and you walk down into Deadvlei afterwards.'),
+       ('Is it too hot in summer?','From December to February midday temperatures can pass 35°C. Go in at sunrise and be back by late morning.')])
+
+LODGES.update({
+ 'The Portswood Hotel': 'Hotel in a historic building at the V&A Waterfront in Cape Town, with views of Table Mountain and the harbour.',
+ 'Arathusa Safari Lodge': 'Lodge in the northern Sabi Sand overlooking a busy waterhole, with game drives, all meals and select drinks included.',
+ 'Thamalakane River Lodge': 'Lodge on the Thamalakane River just outside Maun, convenient for flights into the Delta.',
+ 'Oddballs\' Enclave': 'Small tented camp on an island in the Okavango Delta, reached by light aircraft, focused on mokoro trips and walks.',
+ 'Chobe Bakwena Lodge': 'Tented lodge on the Chobe River near Kasane, with boat cruises and game drives included.',
+ 'Ilala Lodge': 'Hotel in Victoria Falls town, a ten-minute walk from the entrance to the falls.',
+ 'Chobe Safari Lodge': 'Lodge on the Chobe River in Kasane, with river views and boat cruises from its own jetty.',
+ 'Olive Grove Guesthouse': 'Small guesthouse in a quiet suburb of Windhoek, ideal for the first or last night.',
+ 'Desert Homestead Lodge': 'Lodge in the valley near Sesriem, with views across the plains and the mountains.',
+ 'The Delight Swakopmund': 'Bright hotel in Swakopmund, a short walk from the beach and the town centre.',
+ 'Doro Nawas Camp': 'Camp on a rocky outcrop in Damaraland, near Twyfelfontein, with drives to find desert-adapted elephants.',
+ 'Etosha Safari Lodge': 'Lodge on a ridge just south of Etosha\'s Andersson Gate, about 15 minutes from Okaukuejo.',
+ 'Mokuti Etosha Lodge': 'Lodge near Etosha\'s eastern Von Lindequist Gate, close to Namutoni and the Fischer\'s Pan area.',
+})
+
+SA_INCL = ['Accommodation in hand-picked hotels, lodges and camps as listed', 'Meals as listed for each day', 'All park, reserve and conservation fees', 'Game drives, cruises and activities as listed', 'Flights and road transfers within the trip as listed', '24/7 support from our team']
+
+TRIPS.extend([
+ dict(id='cape-town-kruger-safari', title='Cape Town & Kruger Safari', days=8, style='Classic', countries=['south-africa'], img='lions-resting', img_alt='Lions resting in long grass',
+      route=['Cape Town','Cape Point','Winelands','Sabi Sand'], price=4250, tags=['Big Five','Leopard','Cape Town'], incl=SA_INCL,
+      summary='Four nights in Cape Town with Table Mountain, Cape Point and the Winelands, then a direct flight to Skukuza for three nights of Big Five drives in the Sabi Sand.',
+      stops=[('Days 1–4','Cape Town','Table Mountain, a full day around the peninsula to Cape Point and Boulders Beach, and a day in the Winelands.','The Portswood Hotel'),
+             ('Days 5–7','Sabi Sand','Direct flight to Skukuza and three nights in the Sabi Sand: two open-vehicle drives a day and a bush walk.','Arathusa Safari Lodge'),
+             ('Day 8','Johannesburg','Morning drive, then fly from Skukuza to Johannesburg for your international flight.','')],
+      parks=['Kruger National Park and the Sabi Sand']),
+ dict(id='okavango-chobe-safari', title='Okavango Delta & Chobe', days=8, style='Adventure', countries=['botswana'], img='boat-safari-hippos', img_alt='Hippos in the water, seen from a safari boat',
+      route=['Maun','Okavango Delta','Chobe','Kasane'], price=4350, tags=['Fly-in safari','Mokoro','Elephants'], incl=SA_INCL,
+      summary='A fly-in safari: three nights on an island in the Okavango Delta by mokoro and on foot, then three nights on the Chobe River for elephants and boat cruises.',
+      stops=[('Day 1','Maun','Arrive in Maun and settle in by the Thamalakane River.','Thamalakane River Lodge'),
+             ('Days 2–4','Okavango Delta','Light aircraft into the Delta for mokoro trips, island walks and quiet channels.','Oddballs\' Enclave'),
+             ('Days 5–7','Chobe','Fly to Kasane. Boat cruises and game drives along the Chobe River.','Chobe Bakwena Lodge'),
+             ('Day 8','Kasane','Morning activity, then fly out of Kasane or transfer to Victoria Falls.','')],
+      parks=['Okavango Delta and Moremi','Chobe National Park']),
+ dict(id='victoria-falls-chobe-safari', title='Victoria Falls & Chobe Escape', days=5, style='Classic', countries=['zimbabwe-zambia','botswana'], img='meru-elephants', img_alt='Elephants gathered near water',
+      route=['Victoria Falls','Zambezi River','Chobe'], price=1750, tags=['Victoria Falls','River cruises','Short break'], incl=SA_INCL,
+      summary='A short break that fits on the end of any safari: two nights at Victoria Falls with a guided tour and a sunset cruise, then two nights on the Chobe River.',
+      stops=[('Days 1–2','Victoria Falls','A guided walk through the rainforest facing the falls and a sunset cruise on the Zambezi.','Ilala Lodge'),
+             ('Days 3–4','Chobe','By road over the Kazungula border to Kasane for boat cruises and game drives.','Chobe Safari Lodge'),
+             ('Day 5','Victoria Falls','Back by road to Victoria Falls Airport, or fly out of Kasane.','')],
+      parks=['Victoria Falls','Chobe National Park']),
+ dict(id='namibia-desert-etosha-safari', title='Namibia: Dunes, Desert & Etosha', days=11, style='Adventure', countries=['namibia'], img='tsavo-elephants', img_alt='Elephants coated in dust after a dust bath',
+      route=['Windhoek','Sossusvlei','Swakopmund','Damaraland','Etosha'], price=4690, tags=['Road trip','Dunes','Desert elephants'], incl=SA_INCL + ['Private guided vehicle and driver-guide for the whole route'],
+      summary='A private guided road trip: sunrise on the red dunes of Sossusvlei, the Atlantic at Swakopmund, desert elephants in Damaraland and three nights at Etosha\'s waterholes.',
+      stops=[('Day 1','Windhoek','Arrive in Windhoek and meet your guide.','Olive Grove Guesthouse'),
+             ('Days 2–3','Sossusvlei','Through the Khomas Highland to the Namib. Sunrise at the dunes and Deadvlei.','Desert Homestead Lodge'),
+             ('Days 4–5','Swakopmund','Via the Kuiseb Canyon to the coast. Optional kayaking with seals at Walvis Bay.','The Delight Swakopmund'),
+             ('Day 6','Damaraland','North into Damaraland for Twyfelfontein\'s rock engravings and desert elephants.','Doro Nawas Camp'),
+             ('Days 7–8','Etosha south','Game drives around Okaukuejo and the western waterholes.','Etosha Safari Lodge'),
+             ('Days 9–10','Etosha east','Across the park to Halali and Namutoni.','Mokuti Etosha Lodge'),
+             ('Day 11','Windhoek','South to Windhoek for your flight.','')],
+      parks=['Sossusvlei and the Namib','Etosha National Park']),
+ dict(id='cape-falls-delta-safari', title='Cape Town, Victoria Falls & the Okavango', days=11, style='Honeymoon', countries=['south-africa','zimbabwe-zambia','botswana'], img='balloon-safari', img_alt='Hot-air balloon over the plains at dawn',
+      route=['Cape Town','Victoria Falls','Chobe','Okavango Delta','Maun'], price=6450, tags=['Three countries','Fly-in safari','Victoria Falls'], incl=SA_INCL,
+      summary='Southern Africa\'s classic combination: Cape Town, Victoria Falls, the elephants of Chobe and three nights in the Okavango Delta, joined by short flights and one road transfer.',
+      stops=[('Days 1–3','Cape Town','Table Mountain, Cape Point and the V&A Waterfront.','The Portswood Hotel'),
+             ('Days 4–5','Victoria Falls','Direct flight from Cape Town. The falls and a sunset cruise.','Ilala Lodge'),
+             ('Days 6–7','Chobe','By road to Kasane for boat cruises and game drives.','Chobe Bakwena Lodge'),
+             ('Days 8–10','Okavango Delta','Light aircraft into the Delta for mokoro trips and walks.','Oddballs\' Enclave'),
+             ('Day 11','Maun','Fly to Maun for your onward flight via Johannesburg.','')],
+      parks=['Kruger National Park and the Sabi Sand','Victoria Falls','Chobe National Park','Okavango Delta and Moremi'][1:]),
+ dict(id='maasai-mara-victoria-falls-safari', title='Maasai Mara & Victoria Falls', days=9, style='Classic', countries=['kenya','zimbabwe-zambia','botswana'], img='hero-mara-crossing', img_alt='Wildebeest crossing the Mara River during the Great Migration',
+      route=['Nairobi','Maasai Mara','Victoria Falls','Chobe'], price=4450, tags=['East meets South','Big cats','Victoria Falls'], incl=SA_INCL,
+      summary='East and Southern Africa in one trip: three nights in the Maasai Mara, a direct Kenya Airways flight to Victoria Falls, and two nights on the Chobe River.',
+      stops=[('Day 1','Nairobi','Arrive in Nairobi and rest in the leafy suburb of Karen.','Karen Blixen Coffee Garden & Cottages'),
+             ('Days 2–4','Maasai Mara','By road to the Mara for three nights of game drives.','Ol-Moran Tented Camp'),
+             ('Days 5–6','Victoria Falls','Fly from the Mara to Nairobi, then direct to Victoria Falls. The falls and a sunset cruise.','Ilala Lodge'),
+             ('Days 7–8','Chobe','By road to Kasane for elephants on the Chobe River.','Chobe Safari Lodge'),
+             ('Day 9','Victoria Falls','Back to Victoria Falls Airport for your flight.','')],
+      parks=['Maasai Mara National Reserve','Victoria Falls','Chobe National Park']),
+])
+for _t in TRIPS[-6:]: TRIP[_t['id']] = _t
+
+DETAIL.update({
+ 'cape-town-kruger-safari': dict(start='Cape Town International Airport', end='Johannesburg (OR Tambo)', best='May to October for game viewing in the Sabi Sand; October to April for the warmest weather in Cape Town.', level='A Waterfront hotel and a private Sabi Sand lodge',
+   overview=['South Africa\'s two great highlights in one week. Four nights in Cape Town give you Table Mountain, a full day on the peninsula to Cape Point and the penguins at Boulders Beach, and a day in the Winelands. Then a direct flight takes you to Skukuza, on the edge of the Kruger.',
+             'Three nights in the Sabi Sand include two open-vehicle game drives a day with a ranger and a tracker, all meals and a morning bush walk. The Sabi Sand is famous for leopard, and the Big Five are all here. The only flights are the two that save a long day on the road: Cape Town to Skukuza, and Skukuza to Johannesburg.'],
+   highlights=['Table Mountain by cableway or on foot', 'Cape Point, Chapman\'s Peak and the penguins at Boulders Beach', 'Wine tasting in Stellenbosch and Franschhoek', 'Leopard and the Big Five in the Sabi Sand', 'Open-vehicle drives with a ranger and a tracker', 'A guided bush walk'],
+   days=[('Arrival in Cape Town','You are met at Cape Town International Airport and driven to the V&A Waterfront, about 25 minutes away. The afternoon is free to walk the waterfront, with the mountain behind the harbour. Dinner on your own at one of the many restaurants nearby.','About 25 minutes',' ','The Portswood Hotel'),
+         ('Table Mountain and the city','Your guide collects you early for the cableway up Table Mountain, before the queues and the wind. Walk the paths on top for views over the city, Robben Island and the Twelve Apostles. In the afternoon, the colourful houses of the Bo-Kaap, the Company\'s Garden and the District Six Museum.','City touring',B,'The Portswood Hotel'),
+         ('Cape Point and the peninsula','A full day around the peninsula. Over Chapman\'s Peak Drive to Hout Bay and Noordhoek, into the Cape of Good Hope section of Table Mountain National Park for the lighthouse walk at Cape Point, then the African penguins at Boulders Beach and back along False Bay through Simon\'s Town.','Full day, about 160 km',B,'The Portswood Hotel'),
+         ('The Cape Winelands','An hour inland to Stellenbosch and Franschhoek, with tastings at three estates, lunch among the vineyards and the old Cape Dutch houses of Stellenbosch\'s oak-lined streets.','About 1 hour each way',B,'The Portswood Hotel'),
+         ('Fly to Skukuza and the Sabi Sand','A morning transfer to the airport and the direct Airlink flight to Skukuza, about 2 hours 45 minutes. The lodge transfer takes about an hour, so you arrive for late lunch, then head out on your first afternoon drive, finishing with a drink at sunset and the spotlight on the way back.','Flight about 2 hours 45 minutes, then 1 hour by road',LD,'Arathusa Safari Lodge'),
+         ('Sabi Sand','Coffee at 5:30am and out on the morning drive while the predators are active. Your tracker reads the tracks from the seat on the bonnet, and the vehicle can leave the road to follow a leopard. Brunch, time at the pool watching the waterhole, then the afternoon drive into the night.','Two game drives',BLD,'Arathusa Safari Lodge'),
+         ('Sabi Sand','A guided walk after the early coffee, looking at tracks, dung and the smaller life of the bush, then a late-morning drive. The afternoon drive is your last chance to fill in the Big Five, with dinner in the boma under the stars.','Walk and game drives',BLD,'Arathusa Safari Lodge'),
+         ('Sabi Sand to Johannesburg','A final morning drive and breakfast, then the transfer to Skukuza for the flight to Johannesburg, arriving in time for evening international flights.','About 1 hour by road, then 1 hour by air',B,'')],
+   notes=['The Cape Town to Skukuza flight runs on set days, and on other days we route via Johannesburg.', 'Cape Town days can be changed around the weather, as Table Mountain closes in strong wind.', 'From 1 November 2026 the Kruger conservation fee for international adults is R692 a day; the Sabi Sand levy is separate. Both are included.', 'The Sabi Sand is a low-risk malaria area. Ask your doctor about precautions.']),
+
+ 'okavango-chobe-safari': dict(start='Maun', end='Kasane', best='June to October, when the Delta floods and the Chobe River draws elephant herds.', level='Small tented camp in the Delta and a river lodge in Kasane',
+   overview=['This is how most people experience Botswana: fly in a light aircraft to an island camp deep in the Okavango Delta and spend three days on the water and on foot. Your guide poles a mokoro through the reed channels, and walks across the islands look for elephant, buffalo and antelope.',
+             'Then fly north to Kasane for three nights on the Chobe River, where elephants come down to drink and swim in their hundreds in the dry season. Boat cruises put you at water level, and game drives cover the floodplain. The light-aircraft flights are part of the safari here, because most Delta camps have no road access.'],
+   highlights=['Mokoro trips through the Okavango\'s reed channels', 'Guided walks on Delta islands', 'Flights over the Delta in a light aircraft', 'Elephant herds on the Chobe River', 'Sunset boat cruises among hippos and crocodiles', 'Optional day at Victoria Falls at the end'],
+   days=[('Arrival in Maun','Arrive in Maun from Johannesburg and transfer 15 minutes to your lodge on the Thamalakane River. Dinner on the deck and a briefing about the flights and luggage limits.','About 15 minutes',D,'Thamalakane River Lodge'),
+         ('Fly into the Okavango Delta','A short light-aircraft flight over the channels and islands to your camp\'s airstrip, about 30 minutes. Your guide meets you, and after lunch you head out by mokoro to watch the sunset over the floodplain.','Flight about 30 minutes',BLD,'Oddballs\' Enclave'),
+         ('Okavango Delta','Out early on foot to explore a nearby island with your guide, reading tracks and looking for elephant, buffalo, giraffe and red lechwe. Back for brunch and a rest in the heat, then a late-afternoon mokoro trip through the water lilies.','Walk and mokoro',BLD,'Oddballs\' Enclave'),
+         ('Okavango Delta','A longer mokoro trip to a different island, with a picnic. Your guide picks the route by the water level and where the animals have been. Evening around the fire, listening to hippos and frogs.','Mokoro and walks',BLD,'Oddballs\' Enclave'),
+         ('Fly to Kasane and Chobe','A light-aircraft flight north over the Delta and the Linyanti to Kasane, about an hour. Transfer to your lodge on the Chobe River, then an afternoon boat cruise among elephants, hippos and crocodiles.','Flight about 1 hour',BLD,'Chobe Bakwena Lodge'),
+         ('Chobe National Park','An early game drive along the Chobe riverfront for lion, buffalo and the elephant herds, then brunch and a rest. Afternoon boat cruise into the sunset.','Game drive and cruise',BLD,'Chobe Bakwena Lodge'),
+         ('Chobe National Park','A morning drive and an afternoon cruise, or swap one for a day trip to Victoria Falls, about an hour and a half by road.','Game drive and cruise',BLD,'Chobe Bakwena Lodge'),
+         ('Departure from Kasane','A last morning on the river, then transfer to Kasane Airport, or by road to Victoria Falls Airport for your onward flight.','About 15 minutes, or 1.5 hours to Victoria Falls',B,'')],
+   notes=['Light aircraft take soft bags only, about 20 kg per person including hand luggage.', 'Oddballs\' Enclave rates rise from July to October; your quote shows the rate for your dates.', 'Delta camp rates include meals, most drinks, activities and park fees.', 'Mokoro trips depend on water levels, and walks have a minimum age, usually 12.']),
+
+ 'victoria-falls-chobe-safari': dict(start='Victoria Falls Airport', end='Victoria Falls Airport or Kasane', best='June to October, with strong falls and elephants on the Chobe River.', level='A hotel near the falls and a Chobe river lodge',
+   overview=['A short break that works on its own or at the end of a Kenya, South Africa or Botswana safari. Two nights in Victoria Falls give you a guided walk through the rainforest facing the falls and a sunset cruise on the Zambezi above them.',
+             'Then you cross by road into Botswana for two nights in Kasane, with boat cruises and game drives in Chobe National Park, home to some of the largest elephant herds in Africa. The road transfer takes about an hour and a half, and there are no internal flights.'],
+   highlights=['A guided walk along the rainforest path facing the falls', 'Sunset cruise on the Zambezi', 'Optional helicopter flight or white-water rafting', 'Elephants at the Chobe River', 'Boat cruises among hippos and crocodiles', 'No internal flights'],
+   days=[('Arrival at Victoria Falls','Met at Victoria Falls Airport and driven 25 minutes to your lodge in town. In the late afternoon, a sunset cruise on the Zambezi above the falls, with drinks on board and hippos in the shallows.','About 25 minutes',D,'Ilala Lodge'),
+         ('Victoria Falls','A guided tour of the falls along the rainforest path, with the main falls, the Devil\'s Cataract and the Victoria Falls Bridge. The afternoon is free for a helicopter flight, the bridge, rafting in the gorge or the craft markets.','Walking',B,'Ilala Lodge'),
+         ('Victoria Falls to Chobe','By road to the Kazungula border and into Botswana, about an hour and a half. Lunch at your lodge, then an afternoon boat cruise on the Chobe River.','About 1.5 hours',BLD,'Chobe Safari Lodge'),
+         ('Chobe National Park','An early game drive along the riverfront, then a rest at the lodge and a second cruise or drive in the afternoon.','Game drive and cruise',BLD,'Chobe Safari Lodge'),
+         ('Departure','Breakfast, then by road back to Victoria Falls Airport, or a short transfer to Kasane Airport.','About 1.5 hours, or 15 minutes to Kasane',B,'')],
+   notes=['Most visitors need a visa. The KAZA UniVisa (US$50) covers Zimbabwe and Zambia and makes the Chobe crossing simple.', 'The Zimbabwe rainforest entry fee of US$58 (2026) is included.', 'From March to May the spray is heavy: bring a raincoat and a dry bag for your phone.']),
+
+ 'namibia-desert-etosha-safari': dict(start='Windhoek', end='Windhoek', best='May to October, dry and cool, with animals at Etosha\'s waterholes.', level='Guesthouses, desert lodges and Etosha safari lodges',
+   overview=['Namibia is best seen by road, and this is a private guided trip in a safari vehicle with your own guide. From Windhoek you cross the Khomas Highland to the Namib, where you climb the red dunes at Sossusvlei at sunrise and walk into Deadvlei.',
+             'Then to the Atlantic at Swakopmund, north into the mountains of Damaraland for rock engravings and desert-adapted elephants, and three nights at Etosha, split between the south and the east of the park. Travel days are four to six hours with stops, and every area has time to explore.'],
+   highlights=['Sunrise on the dunes at Sossusvlei and the walk into Deadvlei', 'Sesriem Canyon and the Namib night skies', 'Swakopmund and the Walvis Bay lagoon', 'Rock engravings at Twyfelfontein', 'Desert-adapted elephants in Damaraland', 'Three nights at Etosha\'s waterholes'],
+   days=[('Arrival in Windhoek','Your guide meets you at Hosea Kutako Airport for the 45-minute drive into Windhoek. Briefing over dinner.','About 45 minutes',D,'Olive Grove Guesthouse'),
+         ('Windhoek to Sossusvlei','South-west over the Khomas Highland and down the Spreetshoogte Pass, with huge views over the Namib. Arrive in the afternoon and visit Sesriem Canyon before sunset.','About 5 hours, 330 km',BLD,'Desert Homestead Lodge'),
+         ('Sossusvlei and Deadvlei','Through the Sesriem gate at sunrise and 60 km to the dunes. Climb Big Daddy or Dune 45, then walk into Deadvlei among the dead camelthorn trees. Back for lunch and a quiet afternoon, with stargazing after dinner.','Half day in the dunes',BLD,'Desert Homestead Lodge'),
+         ('Sossusvlei to Swakopmund','North through Solitaire, the Gaub and Kuiseb canyons and across the gravel plains, then along the coast past the Walvis Bay lagoon and its flamingos to Swakopmund.','About 5 to 6 hours, 350 km',B,'The Delight Swakopmund'),
+         ('Swakopmund','A free day. Kayak with Cape fur seals at Walvis Bay, take a Living Desert tour to find the small creatures of the dunes, or walk the old town and the jetty.','Optional activities',B,'The Delight Swakopmund'),
+         ('Swakopmund to Damaraland','North up the coast to Henties Bay, then inland past the Brandberg, Namibia\'s highest mountain. Afternoon visit to the rock engravings at Twyfelfontein.','About 5 hours, 340 km',BLD,'Doro Nawas Camp'),
+         ('Damaraland to Etosha','A morning drive along the dry riverbeds looking for desert-adapted elephants, then east via Outjo to Etosha\'s Andersson Gate. Sunset at a waterhole.','Morning drive, then about 4 hours',BLD,'Etosha Safari Lodge'),
+         ('Etosha south','A full day around Okaukuejo and the western waterholes, with a picnic. Elephant, lion, giraffe and herds of springbok and oryx. Evening at the floodlit Okaukuejo waterhole, where black rhino often come to drink.','Game drives all day',BLD,'Etosha Safari Lodge'),
+         ('Etosha south to east','Game viewing all day across the park via Halali and the edge of the pan, ending at the eastern Von Lindequist Gate.','Game drives, about 150 km in the park',BLD,'Mokuti Etosha Lodge'),
+         ('Etosha east','The waterholes around Namutoni and Fischer\'s Pan, known for elephant and the smaller Damara dik-dik.','Game drives',BLD,'Mokuti Etosha Lodge'),
+         ('Etosha to Windhoek','South through Otjiwarongo and Okahandja, with a stop at the wood-carvers\' market, to Windhoek for your flight.','About 5.5 hours, 530 km',B,'')],
+   notes=['From 1 April 2026, foreign adults pay N$280 a day for Etosha and the Namib-Naukluft park, plus a vehicle fee. All fees are included.', 'Distances are long; we keep at least one full day in each main area.', 'Swakopmund can be cool and foggy, even in summer. Bring a warm layer.', 'Evening meals in Swakopmund are not included, so you can try the town\'s restaurants.']),
+
+ 'cape-falls-delta-safari': dict(start='Cape Town International Airport', end='Maun', best='May to October, for the Delta flood, strong falls and elephants at Chobe; Cape Town is cooler then.', level='City hotel, falls hotel, river lodge and a Delta camp',
+   overview=['Southern Africa\'s classic combination in eleven days. Three nights in Cape Town, then a direct flight to Victoria Falls for the rainforest walk and a sunset cruise. A road transfer of an hour and a half takes you into Botswana and the Chobe River, for elephants from the boat and on drives.',
+             'The finale is three nights in the Okavango Delta, reached by light aircraft from Kasane, with mokoro trips and walks among the islands. Each flight replaces a road journey of a day or more, or reaches a camp that has no road.'],
+   highlights=['Table Mountain and Cape Point', 'A direct flight from Cape Town to Victoria Falls', 'The falls and a sunset cruise on the Zambezi', 'Elephants on the Chobe River', 'Mokoro trips in the Okavango Delta', 'Three countries in eleven days'],
+   days=[('Arrival in Cape Town','Met at the airport and driven to the V&A Waterfront. The afternoon is free.','About 25 minutes',' ','The Portswood Hotel'),
+         ('Table Mountain and the peninsula','Up Table Mountain early, then a full day around the peninsula: Chapman\'s Peak Drive, Cape Point and the penguins at Boulders Beach.','Full day',B,'The Portswood Hotel'),
+         ('Cape Town','A free day, or a day in the Winelands of Stellenbosch and Franschhoek.','Optional touring',B,'The Portswood Hotel'),
+         ('Fly to Victoria Falls','A direct flight from Cape Town to Victoria Falls, about 2 hours 45 minutes. Sunset cruise on the Zambezi.','Flight about 2 hours 45 minutes',D,'Ilala Lodge'),
+         ('Victoria Falls','Guided tour of the falls along the rainforest path. The afternoon is free for a helicopter flight or the markets.','Walking',B,'Ilala Lodge'),
+         ('Victoria Falls to Chobe','By road into Botswana, about an hour and a half. Afternoon boat cruise on the Chobe River.','About 1.5 hours',BLD,'Chobe Bakwena Lodge'),
+         ('Chobe National Park','Morning game drive on the riverfront and an afternoon cruise.','Game drive and cruise',BLD,'Chobe Bakwena Lodge'),
+         ('Fly into the Okavango Delta','A light-aircraft flight from Kasane over the Linyanti to the Delta, about an hour. Afternoon mokoro trip.','Flight about 1 hour',BLD,'Oddballs\' Enclave'),
+         ('Okavango Delta','A morning island walk and an afternoon in the mokoro.','Walk and mokoro',BLD,'Oddballs\' Enclave'),
+         ('Okavango Delta','A full day on the water and islands, with a picnic.','Mokoro and walks',BLD,'Oddballs\' Enclave'),
+         ('Fly to Maun','A short flight to Maun to connect with your flight to Johannesburg and home.','Flight about 30 minutes',B,'')],
+   notes=['Light aircraft take soft bags only, about 20 kg per person.', 'The KAZA UniVisa (US$50) covers Zimbabwe and Zambia. Botswana is visa-free for many passports; check yours.', 'Cape Town to Victoria Falls flights do not run every day, so your dates may shift by a day.']),
+
+ 'maasai-mara-victoria-falls-safari': dict(start='Nairobi', end='Victoria Falls Airport', best='July to October for the Mara migration, strong falls and elephants at Chobe.', level='Nairobi cottages, a Mara tented camp, a falls hotel and a Chobe lodge',
+   overview=['East and Southern Africa in nine days. Start with three nights in the Maasai Mara, by road from Nairobi, for the big cats and, from July to October, the Great Migration. Then fly from the Mara to Nairobi and take Kenya Airways\' direct flight to Victoria Falls.',
+             'Two nights at the falls and two on the Chobe River in Botswana finish the trip with water, elephants and boat cruises. The short Mara flight saves a long drive on the day of your international connection.'],
+   highlights=['Three nights in the Maasai Mara', 'The Great Migration from about July to October', 'A direct flight from Nairobi to Victoria Falls', 'The falls and a sunset cruise on the Zambezi', 'Elephants on the Chobe River', 'Three countries in nine days'],
+   days=[('Arrival in Nairobi','Met at Jomo Kenyatta Airport and driven to Karen, about 45 minutes. Dinner in the garden.','About 45 minutes',D,'Karen Blixen Coffee Garden & Cottages'),
+         ('Nairobi to the Maasai Mara','Early departure down the escarpment into the Great Rift Valley, through Narok to the Mara. Afternoon game drive.','About 5 to 6 hours',BLD,'Ol-Moran Tented Camp'),
+         ('Maasai Mara','A full day in the reserve with a picnic lunch, working towards the Mara River.','Game drives all day',BLD,'Ol-Moran Tented Camp'),
+         ('Maasai Mara','Morning and afternoon drives. Optional dawn balloon flight.','Game drives',BLD,'Ol-Moran Tented Camp'),
+         ('Fly to Victoria Falls','A morning flight from the Mara to Wilson Airport, about 45 minutes, transfer to Jomo Kenyatta and the direct Kenya Airways flight to Victoria Falls. Transfer to your lodge in town.','Flights about 45 minutes and 3.5 hours',B,'Ilala Lodge'),
+         ('Victoria Falls','Guided tour of the falls in the morning and a sunset cruise on the Zambezi.','Walking and cruise',BD,'Ilala Lodge'),
+         ('Victoria Falls to Chobe','By road into Botswana, about an hour and a half. Afternoon boat cruise.','About 1.5 hours',BLD,'Chobe Safari Lodge'),
+         ('Chobe National Park','Morning game drive and afternoon cruise.','Game drive and cruise',BLD,'Chobe Safari Lodge'),
+         ('Departure','By road back to Victoria Falls Airport for your flight home.','About 1.5 hours',B,'')],
+   notes=['The Nairobi to Victoria Falls flight is included in economy class; times are confirmed when you book.', 'Maasai Mara reserve fees are higher from July to December.', 'A yellow fever certificate may be checked on arrival in Zimbabwe and Botswana after Kenya; carry yours.']),
+})
+
 PSLUG = {v['name']: k for k, v in PG.items()}
 for _k, _v in PG.items():
     assert _v['name'] in PARKS, _v['name']
@@ -1506,7 +1937,7 @@ def header(cur):
     return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s">{BASE}{', Kenya' if BASE != 'Kenya' else ''} · Open 8:00am to 5:00pm · 24/7 support on safari</span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>East & Southern Africa</small></a>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
 <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Plan my safari</a>
 <div class="nav-extra"><span>Talk to a safari planner</span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="{WA}" rel="noopener">Chat on WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a></div></nav>
@@ -1520,7 +1951,7 @@ def footer():
     soc = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL.items())
     return f'''<section class="talk" aria-labelledby="talk-h"><div class="wrap"><h2 id="talk-h">Talk to a <em>safari planner</em></h2><div><small>Call or WhatsApp</small><a href="tel:{PHONE_RAW}">{PHONE}</a></div><div><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></div><a class="btn clay" href="contact.html">Send an enquiry</a></div></section>
 <footer class="site-foot"><div class="wrap grid g5">
-<div><a class="logo" href="index.html"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<div><a class="logo" href="index.html"><b>African Nature Trek <i>Safaris</i></b><small>East & Southern Africa</small></a>
 <p class="mt">Private, custom and tailor-made safaris in Kenya, Tanzania, Rwanda and Uganda, planned by a Kenyan team.</p>
 {f'<p><a class="link" href="{NEWS}" rel="noopener">Join our mailing list</a></p>' if NEWS else ''}</div>
 <div><h2>Destinations</h2><ul>{dest}{pk}<li><a href="park-guides.html">All park guides</a></li></ul></div>
@@ -1554,7 +1985,7 @@ def park_page(k):
     trips = [t for t in TRIPS if p['name'] in t['parks']] or [t for t in TRIPS if p['country'] in t['countries']][:3]
     others = [x for x in PG if x != k and PG[x]['country'] == p['country']][:4]
     body = hero(p['img'], PARKS[p['name']][3], f'{c["name"]} · Park guide', p['h1'], e(p['lead']),
-                cta=f'<div class="cta"><a class="btn clay" href="contact.html">Plan a {e(p["short"])} safari</a><a class="btn ghost" href="#trips">See itineraries</a></div>',
+                cta=f'<div class="cta"><a class="btn clay" href="contact.html">Plan {"an" if p["short"][0] in "AEIOU" else "a"} {e(p["short"])} safari</a><a class="btn ghost" href="#trips">See itineraries</a></div>',
                 crumbs=[('Home', 'index.html'), (c['name'], p['country'] + '.html'), ('Park guides', 'park-guides.html'), (p['short'], None)], short=True)
     body += tabnav + f'''
 <section class="band" id="why" aria-labelledby="why-h"><div class="wrap">
@@ -1616,7 +2047,7 @@ def destination(k):
     tabs = [('why', 'Why go'), ('parks', 'Parks'), ('when', 'When to go'), ('stay', 'Where to stay'), ('practical', 'Travel advice'), ('trips', 'Itineraries'), ('faq', 'FAQs')]
     tabnav = '<nav class="subnav" aria-label="On this page"><div class="wrap">' + ''.join(f'<a href="#{a}">{b}</a>' for a, b in tabs) + '</div></nav>'
     body = hero(c['hero'], c['alt_hero'], f'{c["name"]} safaris', c['h1'], e(c['lead']),
-                cta=f'<div class="cta"><a class="btn clay" href="contact.html">Plan a {c["name"]} safari</a><a class="btn ghost" href="#trips">See itineraries</a></div>',
+                cta=f'<div class="cta"><a class="btn clay" href="contact.html">Plan {"an" if c["name"][0] in "AEIOU" else "a"} {c["name"]} safari</a><a class="btn ghost" href="#trips">See itineraries</a></div>',
                 crumbs=[('Home', 'index.html'), ('Destinations', 'park-guides.html'), (c['name'], None)], short=True)
     body += tabnav + f'''
 <section class="band" id="why" aria-labelledby="ov-h"><div class="wrap">
@@ -1650,7 +2081,7 @@ def destination(k):
 def trip(t):
     d = DETAIL[t['id']]
     tags = ''.join(f'<li>{e(x)}</li>' for x in t['tags'])
-    incl = INCL + t.get('extra', [])
+    incl = t.get('incl', INCL) + t.get('extra', [])
     excl = ['International flights and departure taxes', 'Visas and travel insurance', 'Drinks other than water on safari', 'Tips for guides and lodge staff', 'Optional activities such as balloon flights, unless listed']
     nights = sum(1 for x in d['days'] if x[4])
     glance = [('Duration', f'{t["days"]} days, {nights} nights'), ('Starts', d['start']), ('Ends', d['end']), ('Countries', cname(t)), ('Style', t['style']), ('Accommodation', d['level']), ('Best time', d['best'].split(';')[0]), ('Price', f'From ${t["price"]:,} per person')]
@@ -1841,7 +2272,7 @@ def header(cur):
     return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap"><span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span><span class="hide-s"><a href="contact.html">Contact us</a> · 24/7 support on safari</span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>Kenya · Tanzania · Rwanda · Uganda</small></a>
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>East & Southern Africa</small></a>
 <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
 <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Make an enquiry</a>
 <div class="nav-extra"><span>Talk to a safari planner</span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="{WA}" rel="noopener">Chat on WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="contact.html">Contact page</a></div></nav>
@@ -1906,15 +2337,11 @@ def home():
              ('safari-styles.html#migration', 'serengeti-migration', 'Wildebeest herds grazing in the Serengeti', 'The Great Migration')]
     striph = ''.join(f'<a href="{h}"><figure>{img(i, alt)}</figure><span>{e(t)} <i aria-hidden="true">→</i></span></a>' for h, i, alt, t in strip)
     body = f'''
-<section class="hero yz">{img('hero-mara-crossing', 'Wildebeest crossing the Mara River during the Great Migration', eager=True)}<div class="wrap">
-<span class="eyebrow">Kenya · Tanzania · Rwanda · Uganda</span>
-<h1>Private, tailor-made safaris in <em>East Africa</em></h1>
-<p class="lead">Planned in Kenya by people who drive these roads every week.</p>
-<div class="cta"><a class="btn clay" href="#destinations">Destinations</a><a class="btn ghost" href="itineraries.html">Trips</a></div></div></section>
+{hero_slider()}
 
 <section class="band intro-yz" aria-labelledby="intro-h"><div class="wrap narrow rv">
 <h2 id="intro-h">A safari that fits <em>you</em></h2>
-<p class="lead">African Nature Trek Safaris is a Kenyan team that plans private safaris in Kenya, Tanzania, Rwanda and Uganda. We start with how you like to travel, then build the route, the camps and the pace around it.</p>
+<p class="lead">African Nature Trek Safaris is a Kenyan team that plans private safaris across East and Southern Africa, from the Maasai Mara and the Serengeti to the Okavango Delta, Victoria Falls and Cape Town. We start with how you like to travel, then build the route, the camps and the pace around it.</p>
 <details class="readmore"><summary><span class="o">Read more</span><span class="c">Read less</span></summary>
 <p>Some people want the Great Migration at its peak. Others want an hour with a gorilla family, a first safari with the children or a honeymoon that ends on the Indian Ocean. Every itinerary on this site is a starting point, and we change the parks, the camps and the number of nights until it is right.</p>
 <p>Because we are based here, we know which camps are worth the money, which roads are slow after the rains and where the herds were last week. That knowledge goes into every quote, along with a clear price and no hidden extras.</p></details>
@@ -1968,6 +2395,60 @@ def home():
          body, cur='index.html', preload='hero-mara-crossing',
          graph=[{'@type': 'ItemList', 'name': 'Safari itineraries', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + t['id'] + '.html', 'name': t['title']} for i, t in enumerate(TRIPS)]}])
 
+
+# ---------------------------------------------------------------- v18: Yellow Zebra-style header, mega menu, hero slider
+REGION_LINE = 'East & Southern Africa'
+TOP_AREAS = ['masai-mara', 'serengeti', 'okavango-delta', 'kruger', 'volcanoes', 'victoria-falls']
+
+def header(cur):
+    def lk(h, n):
+        return f'<li><a href="{h}"{" aria-current=page" if cur == h.split("#")[0] else ""}>{e(n)}</a></li>'
+    def col(title, items):
+        return f'<div class="mm-col"><b>{e(title)}</b><ul>{"".join(lk(h, n) for h, n in items)}</ul></div>'
+    east = [(f'{k}.html', c['name']) for k, c in COUNTRIES.items() if c.get('region') == 'east']
+    south = [(f'{k}.html', c['name']) for k, c in COUNTRIES.items() if c.get('region') == 'south']
+    top = [(f'{k}.html', PG[k]['short']) for k in TOP_AREAS]
+    dest = col('Top safari areas', top) + col('East Africa', east) + col('Southern Africa', south) + col('Plan', [('park-guides.html', f'All {len(PG)} park guides'), ('when-to-go.html', 'When to go'), ('safari-cost.html', 'Safari costs')])
+    et = [(f'{t["id"]}.html', t['title']) for t in TRIPS if all(COUNTRIES[c].get('region') == 'east' for c in t['countries'])]
+    st = [(f'{t["id"]}.html', t['title']) for t in TRIPS if any(COUNTRIES[c].get('region') == 'south' for c in t['countries'])]
+    trips = col('East Africa trips', et[:6]) + col('Southern Africa trips', st) + col('By length', [('itineraries.html#short', 'Up to 7 days'), ('itineraries.html#medium', '8 to 10 days'), ('itineraries.html#long', '11 days or more'), ('itineraries.html', 'All trips')])
+    styles = col('Safari styles', [(f'safari-styles.html#{k}', n) for k, n, *_ in SSTYLES]) + col('Popular', [('safari-styles.html#migration', 'The Great Migration'), ('safari-styles.html#gorilla', 'Gorilla trekking'), ('safari-styles.html', 'All safari styles')])
+    insp = col('Inspiration', [(h, t) for h, _i, _a, lab, t, _d in INSPIRE if '#' not in h]) + col('More ideas', [('inspiration.html', 'All inspiration'), ('experiences.html', 'Experiences'), ('safari-styles.html', 'Safari styles')])
+    first = col('Your first safari', [('safari-guide.html', 'Safari 101: planning and packing'), ('safari-cost.html', 'What a safari costs'), ('when-to-go.html', 'When to go'), ('safari-styles.html#classic', 'A classic first safari')])
+    def mega(label, inner, foot):
+        return f'<div class="dd mega"><button type="button" aria-expanded="false">{label}</button><div class="mm"><div class="mm-cols">{inner}</div><div class="mm-foot">{foot}</div></div></div>'
+    arrow = ' <span aria-hidden="true">→</span>'
+    links = mega('Destinations', dest, f'<a href="park-guides.html">All destinations{arrow}</a><a href="when-to-go.html">When to go{arrow}</a>')
+    links += f'<a href="when-to-go.html"{" aria-current=page" if cur == "when-to-go.html" else ""}>When to go</a>'
+    links += mega('Trip ideas', trips, f'<a href="itineraries.html">All trips{arrow}</a>')
+    links += mega('Safari styles', styles, f'<a href="safari-styles.html">All safari styles{arrow}</a>')
+    links += mega('Inspiration', insp, f'<a href="inspiration.html">All inspiration{arrow}</a>')
+    links += mega('Your first safari', first, f'<a href="safari-guide.html">Safari 101{arrow}</a>')
+    return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
+<div class="topbar"><div class="wrap"><span class="tb-left">Private safaris in {REGION_LINE}</span><span class="tb-right"><a href="inspiration.html">Inspiration</a><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="{WA}" rel="noopener">WhatsApp</a></span></div></div>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="index.html" aria-label="{BRAND} home"><b>African Nature Trek <i>Safaris</i></b><small>{REGION_LINE}</small></a>
+<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+<nav id="nav" class="nav" aria-label="Main">{links}<a class="btn clay" href="contact.html">Make an enquiry</a>
+<div class="nav-extra"><span>Talk to a safari planner</span><a href="tel:{PHONE_RAW}">{PHONE}</a><a href="{WA}" rel="noopener">Chat on WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="about.html">About us</a><a href="contact.html">Contact page</a></div></nav>
+</div></header>'''
+
+HERO_SLIDES = [('Kenya Safari Holidays', 'hero-mara-crossing', 'Wildebeest crossing the Mara River during the Great Migration', 'kenya.html'),
+               ('Tanzania Safari Holidays', 'serengeti-migration', 'Wildebeest herds grazing in the Serengeti', 'tanzania.html'),
+               ('Rwanda Gorilla Safaris', 'volcanoes-gorilla', 'Mountain gorilla in Volcanoes National Park', 'rwanda.html'),
+               ('Uganda Safari Holidays', 'murchison-falls', 'The Nile forcing through the gorge at Murchison Falls', 'uganda.html'),
+               ('Botswana Safari Holidays', 'boat-safari-hippos', 'Hippos in the water, seen from a safari boat', 'botswana.html')]
+
+def hero_slider():
+    import json as _j
+    t0, i0, a0, h0 = HERO_SLIDES[0]
+    data = _j.dumps([[t, i, a, h] for t, i, a, h in HERO_SLIDES])
+    thumbs = ''.join(f'<button type="button" class="th{" on" if n == 0 else ""}" data-i="{n}" aria-label="Show {e(t)}"{" aria-current=true" if n == 0 else ""}><img src="images/{i}.webp" alt="" loading="lazy" decoding="async"></button>' for n, (t, i, a, h) in enumerate(HERO_SLIDES))
+    return f'''<section class="hero yz slider" data-slides='{e(data)}'>{img(i0, a0, eager=True, cls='slide-img')}<div class="wrap">
+<h1 class="sr">Private, tailor-made safaris in East and Southern Africa</h1>
+<p class="slide-title"><a href="{h0}" data-slide-link>{e(t0)}</a></p>
+<div class="thumbs"><button type="button" class="arr" data-dir="-1" aria-label="Previous">←</button><div class="th-row">{thumbs}</div><button type="button" class="arr" data-dir="1" aria-label="Next">→</button></div>
+</div></section>'''
 
 home()
 for k in COUNTRIES: destination(k)
