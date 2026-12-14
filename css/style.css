@@ -953,3 +953,9 @@ h1 em,h2 em{color:var(--clay)}
   .hero.cine::before{background:linear-gradient(0deg,rgba(14,26,18,.8) 0%,rgba(14,26,18,.35) 55%,rgba(14,26,18,.2))!important}
   .now-grid figure{box-shadow:14px 14px 0 0 var(--khaki)}
 }
+/* v14 phone polish */
+.form-panel h2{margin-bottom:1.4rem}
+@media (max-width:640px){
+  .subnav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:2rem}
+  .subnav a{padding:.95rem .6rem;font-size:.85rem}
+}
