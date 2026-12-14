@@ -834,3 +834,69 @@ h1 em,h2 em{color:var(--clay)}
 .logo b{white-space:nowrap}
 @media (max-width:640px){.logo b{font-size:1.2rem}.logo small{font-size:.58rem;letter-spacing:.14em}}
 @media (max-width:360px){.logo b{font-size:1.05rem}}
+/* v10: mobile menu, full-screen forest-green panel */
+.nav-extra{display:none}
+@media (max-width:980px){
+  .site-head{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--cream,#fbfaf4)}
+  .logo,.menu-btn{position:relative;z-index:2}
+  .menu-btn{transition:background .3s,border-color .3s}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{transition:transform .35s cubic-bezier(.7,0,.3,1),top .35s,background .3s}
+  .menu-btn[aria-expanded=true]{background:transparent;border-color:rgba(251,250,244,.35)}
+  .menu-btn[aria-expanded=true] span{background:transparent}
+  .menu-btn[aria-expanded=true] span::before{top:0;transform:rotate(45deg);background:#fbfaf4}
+  .menu-btn[aria-expanded=true] span::after{top:0;transform:rotate(-45deg);background:#fbfaf4}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open .logo b{color:#fbfaf4}
+  html.menu-open .logo b i{color:#d9d49e}
+  html.menu-open .logo small{color:rgba(251,250,244,.6)}
+  html.menu-open .wa,html.menu-open .totop{visibility:hidden;opacity:0;animation:none;pointer-events:none}
+  .nav{display:flex!important;position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;gap:0;
+    padding:calc(var(--head) + 3.2rem) max(6vw,20px) 2rem;background:#1f3326;color:#fbfaf4;overflow-y:auto;overscroll-behavior:contain;
+    visibility:hidden;clip-path:circle(0% at calc(100% - 44px) 78px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s;counter-reset:nav}
+  .nav.open{visibility:visible;clip-path:circle(150% at calc(100% - 44px) 78px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s}
+  .nav::before{content:"Safari";position:fixed;right:-.1em;bottom:-.15em;font:400 clamp(7rem,38vw,12rem)/1 var(--script);color:rgba(201,196,143,.08);pointer-events:none}
+  .nav>a:not(.btn),.nav .dd>button{position:relative;counter-increment:nav;display:flex;align-items:center;justify-content:flex-start;gap:1rem;width:100%;min-height:64px;padding:0;
+    font:700 clamp(1.45rem,1.1rem + 2vw,2rem)/1.15 var(--serif);letter-spacing:-.01em;color:#fbfaf4;border:0;border-bottom:1px solid rgba(251,250,244,.12);border-radius:0;background:none;text-align:left}
+  .nav>a:not(.btn)::before,.nav .dd>button::before{content:counter(nav,decimal-leading-zero);font:400 .72rem var(--label);letter-spacing:.2em;color:#c9c48f;min-width:1.8rem}
+  .nav>a:not(.btn)::after{content:"";margin-left:auto;width:9px;height:9px;border:solid rgba(251,250,244,.5);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .3s,border-color .3s}
+  .nav .dd>button::after{display:block;content:"";margin-left:auto;width:16px;height:16px;border:0;transform:none;
+    background:linear-gradient(#c9c48f,#c9c48f) center/16px 1.5px no-repeat,linear-gradient(#c9c48f,#c9c48f) center/1.5px 16px no-repeat;transition:transform .35s}
+  .nav .dd.open>button::after{transform:rotate(135deg)}
+  .nav>a:not(.btn):hover,.nav .dd>button:hover,.nav>a[aria-current=page]{color:#d9d49e}
+  .nav>a:not(.btn):hover::after{transform:translateX(4px) rotate(45deg);border-color:#d9d49e}
+  .nav>a[aria-current=page]::before{color:#d9d49e}
+  .nav .dd{position:static}
+  .nav .dd ul{display:block!important;position:static;min-width:0;margin:0;padding:0 0 0 2.8rem;background:none;border:0;box-shadow:none;border-radius:0;
+    max-height:0;overflow:hidden;opacity:0;transition:max-height .45s cubic-bezier(.7,0,.2,1),opacity .3s,padding .3s}
+  .nav .dd.open ul{max-height:640px;opacity:1;padding:.4rem 0 1rem 2.8rem}
+  .nav .dd ul a{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.65rem 0;border-radius:0;font:500 1.05rem var(--font);color:#fbfaf4;border-bottom:1px dashed rgba(251,250,244,.1)}
+  .nav .dd ul li:last-child a{border-bottom:0}
+  .nav .dd ul a small{font:400 .82rem var(--font);color:rgba(251,250,244,.55)}
+  .nav .dd ul a:hover,.nav .dd ul a[aria-current=page]{background:none;color:#d9d49e}
+  .nav .btn{margin:1.8rem 0 0;min-height:56px;justify-content:center;background:#c9c48f!important;color:#1f3326!important;border-radius:999px;font-size:.9rem;letter-spacing:.14em}
+  .nav .btn:hover{background:#d9d49e!important}
+  .nav-extra{display:flex;flex-direction:column;gap:.35rem;margin-top:auto;padding-top:2.2rem}
+  .nav-extra span{font:400 .72rem var(--label);letter-spacing:.22em;text-transform:uppercase;color:#c9c48f;margin-bottom:.3rem}
+  .nav-extra a{color:#fbfaf4;text-decoration:none;font-size:1rem;width:max-content;border-bottom:1px solid rgba(251,250,244,.25)}
+  .nav-extra a:hover{color:#d9d49e;border-color:#d9d49e}
+  .nav.open>*{animation:navIn .6s cubic-bezier(.2,.7,.2,1) both}
+  .nav.open>*:nth-child(1){animation-delay:.18s}.nav.open>*:nth-child(2){animation-delay:.23s}.nav.open>*:nth-child(3){animation-delay:.28s}
+  .nav.open>*:nth-child(4){animation-delay:.33s}.nav.open>*:nth-child(5){animation-delay:.38s}.nav.open>*:nth-child(6){animation-delay:.43s}
+  .nav.open>*:nth-child(7){animation-delay:.48s}.nav.open>*:nth-child(8){animation-delay:.53s}
+}
+@keyframes navIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (max-width:980px) and (prefers-reduced-motion:reduce){
+  .nav,.nav.open{transition:none;clip-path:none}
+  .nav:not(.open){display:none!important}
+  .nav.open>*{animation:none}
+  .nav .dd ul{transition:none}
+}
+/* v11: no script/italic font (Gabriel). Accent words use the heading serif, upright, in the accent colour */
+:root{--script:var(--serif)}
+h1 em,h2 em,.hero h1 em{font-family:var(--serif);font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;letter-spacing:inherit}
+.logo b i{font-family:var(--serif);font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit}
+.ticker span{font-family:var(--serif);font-style:normal;font-weight:500;font-size:clamp(1.2rem,1rem + .8vw,1.7rem);line-height:1.2}
+.note-from .sign{font-family:var(--serif);font-style:normal;font-weight:600;font-size:1.3rem;line-height:1.3}
+.reason .num,.gsec .num{font-family:var(--serif);font-style:normal;font-weight:700;font-size:clamp(2rem,1.6rem + 1.4vw,3rem)}
+@media (max-width:980px){.nav::before{font:700 clamp(4rem,22vw,7rem)/1 var(--serif);color:rgba(201,196,143,.06)}}
+em,i,cite,blockquote,.tip p,.quote blockquote{font-style:normal}

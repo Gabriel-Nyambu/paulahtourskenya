@@ -5,15 +5,30 @@
   const WA = '254700000000';
   const EMAIL = 'info@africannaturetreksafaris.com';
 
-  // Mobile menu
+  // Mobile menu: full-screen panel with accordion submenus
   const btn = $('.menu-btn'), nav = $('#nav');
-  if (btn && nav) btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  const mq = window.matchMedia('(max-width: 980px)');
+  const setMenu = open => {
+    if (!btn || !nav) return;
+    nav.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    document.documentElement.classList.toggle('menu-open', open);
+    if (!open) $$('.dd.open', nav).forEach(d => { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); });
+  };
+  if (btn && nav) {
+    btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    nav.addEventListener('click', ev => { if (ev.target.closest('a') && mq.matches) setMenu(false); });
+    document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
+    });
+    const onChange = () => { if (!mq.matches) setMenu(false); };
+    mq.addEventListener ? mq.addEventListener('change', onChange) : mq.addListener(onChange);
+  }
   $$('.dd>button').forEach(b => b.addEventListener('click', () => {
-    const open = b.parentElement.classList.toggle('open');
+    const dd = b.parentElement, open = !dd.classList.contains('open');
+    if (mq.matches) $$('.dd.open', nav).forEach(d => { if (d !== dd) { d.classList.remove('open'); $('button', d).setAttribute('aria-expanded', 'false'); } });
+    dd.classList.toggle('open', open);
     b.setAttribute('aria-expanded', open);
   }));
 
