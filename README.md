@@ -11,7 +11,7 @@ The business details are not confirmed yet. They live at the top of `tools/build
 - `SOCIAL`: Facebook / Instagram links (empty, so none are shown)
 - `NEWS`: mailing-list link (empty, so the link is hidden)
 
-Change them, then run `python tools/build.py` to regenerate every page, the sitemap, robots.txt and the structured data. Search the HTML for `700 000 000` to confirm nothing old is left.
+Change them, then run `python tools/build.py` to regenerate every page, the sitemap, robots.txt, the structured data and the enquiry form settings in `js/main.js`. Search the HTML for `700 000 000` to confirm nothing old is left.
 
 ## Pages (content flow follows Fine D-Tails)
 - `index.html` home: hero and itinerary finder, trust figures, destinations, experiences, featured itineraries, wildlife, when to go, services, a note from the team, why us, FAQ, CTA

@@ -1814,3 +1814,11 @@ open(OUT + 'sitemap.xml', 'w').write('\n'.join(sm) + '\n')
 open(OUT + 'robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 open(OUT + 'favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2b1f18"/><path d="M14 40h36" stroke="#b8502a" stroke-width="3"/><path d="M20 40c0-10 6-18 12-18s12 8 12 18" fill="none" stroke="#f5eee4" stroke-width="3"/><circle cx="32" cy="17" r="4" fill="#b8502a"/></svg>')
 print(len(SITEMAP), 'pages')
+
+# ---- keep the enquiry form's WhatsApp number and email in js/main.js in step with the constants above
+_js = OUT + 'js/main.js'
+_src = open(_js, encoding='utf-8').read()
+_src = re.sub(r"const WA = '[^']*';", "const WA = '%s';" % PHONE_RAW.lstrip('+'), _src)
+_src = re.sub(r"const EMAIL = '[^']*';", "const EMAIL = '%s';" % EMAIL, _src)
+_src = re.sub(r"'Safari enquiry from [^']*'", "'Safari enquiry from %s'" % SITE.split('//')[1].strip('/').replace('www.', ''), _src)
+open(_js, 'w', encoding='utf-8').write(_src)

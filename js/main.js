@@ -1,9 +1,9 @@
-/* Paulah Tours Kenya: menu, filters, price calculator and enquiry form. No dependencies. */
+/* African Nature Trek Safaris: menu, filters, price calculator and enquiry form. No dependencies. */
 {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const WA = '254707131299';
-  const EMAIL = 'info@paulahtourskenya.com';
+  const WA = '254700000000';
+  const EMAIL = 'info@africannaturetreksafaris.com';
 
   // Mobile menu
   const btn = $('.menu-btn'), nav = $('#nav');
@@ -94,7 +94,7 @@
       const countries = f.getAll('countries').join(', ') || 'Not sure yet';
       const tripSel = $('#e-trip');
       const lines = [
-        'Safari enquiry from paulahtourskenya.com',
+        'Safari enquiry from africannaturetreksafaris.com',
         'Name: ' + f.get('name'),
         'Email: ' + f.get('email'),
         'Phone / WhatsApp: ' + (f.get('phone') || '-'),
@@ -112,7 +112,7 @@
       $('#sent-mail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Safari enquiry: ' + f.get('name')) + '&body=' + encodeURIComponent(text);
       $('#sent').classList.add('show');
       $('#sent').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      try { localStorage.setItem('paulah-enquiry', JSON.stringify(Object.fromEntries(f))); } catch (_) {}
+      try { localStorage.setItem('ant-enquiry', JSON.stringify(Object.fromEntries(f))); } catch (_) {}
     });
     const copy = $('#sent-copy');
     if (copy) copy.addEventListener('click', async () => {
