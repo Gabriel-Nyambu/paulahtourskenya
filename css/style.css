@@ -1143,7 +1143,7 @@ h1 em,h2 em,h3.h2 em{color:var(--clay)}
 @media (min-width:981px) and (max-width:1120px){.site-head .logo small{display:none}.nav>a[href="about.html"]{display:none}}
 /* v18 Yellow Zebra-style header, mega menu and hero slider (our colours) */
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1,h2,.slide-title,.head-yz h2,.intro-yz h2,.plan-intro h2,h3.h2,.quote-yz p{font-family:'Noto Serif TC',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1,h2,.slide-title,.head-yz h2,.intro-yz h2,.plan-intro h2,h3.h2,.quote-yz p{font-family:var(--font);font-weight:500;letter-spacing:-.015em}
 .topbar{position:relative;z-index:60;font-size:.8rem}
 .topbar .wrap{padding-block:.45rem;align-items:center}
 .topbar .tb-left{color:#cfd3c4}
@@ -1201,3 +1201,8 @@ h1,h2,.slide-title,.head-yz h2,.intro-yz h2,.plan-intro h2,h3.h2,.quote-yz p{fon
 @media (max-width:760px){.topbar .tb-right a[href$="inspiration.html"],.topbar .tb-right a[href$="about.html"],.topbar .tb-right a[href$="contact.html"]{display:none}.topbar .tb-right{flex-wrap:nowrap;justify-content:center;width:100%}}
 @media (min-width:981px){.site-head .nav-cta,.site-head .btn{margin-left:18px}}
 @media (min-width:981px) and (max-width:1560px){.site-head .logo b{font-size:1.45rem}}
+
+/* v19: Gabriel chose the card fonts: Jost for everything, headings included */
+:root{--serif:var(--font)}
+h1,h2,h3,h4,.slide-title{font-family:var(--font)!important}
+h1 em,h2 em,.slide-title em{font-style:normal}
